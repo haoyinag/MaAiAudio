@@ -2,7 +2,7 @@
 
 - 主维度 `types`
 - 来源 [阿里云智能媒体服务](https://www.alibabacloud.com/help/zh/ims/developer-reference/api-ice-2020-11-09-submitavatarvideojob)
-- 发布或更新日期 页面更新日未确认
+- 发布或更新日期 2026-10-09（官方文档更新）
 - 采集日期 2026-11-27（Asia/Shanghai）
 - 来源等级 一手平台或厂商文档
 - 核验状态 已核验（原文；未作产品实测）

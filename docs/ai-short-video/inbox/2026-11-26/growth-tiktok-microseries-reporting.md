@@ -2,7 +2,7 @@
 
 - **主维度** `growth`
 - **来源与发布主体** [TikTok for Business](https://ads.us.tiktok.com/resources/help/article/how-to-set-up-reporting-for-tiktok-growth-max-mini-drama-ad-campaigns?lang=en)
-- **发布日期或更新日期** 2026-09 更新
+- **发布日期或更新日期** 采集记录为 2026-09 更新，2026-11-30 复核时官方页面标注 2026-11 更新。
 - **采集日期** 2026-11-26（Asia/Shanghai）
 - **来源等级** 平台一手文档
 - **核验状态** 单一来源

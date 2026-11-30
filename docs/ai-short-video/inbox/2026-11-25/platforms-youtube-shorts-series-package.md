@@ -3,7 +3,7 @@
 - **主维度：** `platforms`
 - **来源 URL：** https://blog.youtube/culture-and-trends/the-evolution-of-web-series-on-youtube-microdramas/
 - **发布机构 / 作者：** YouTube Culture & Trends / YouTube Team
-- **发布日期：** 页面未显示可核验的精确日期（检索结果显示约 4 周前）
+- **发布日期：** 2026-10-27
 - **采集日期：** 2026-11-25（Asia/Shanghai）
 - **来源等级：** 平台官方博客
 - **核验状态：** `单一来源`

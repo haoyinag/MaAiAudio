@@ -13,24 +13,25 @@
 
 默认阅读路径：**PLAYBOOK（全局最佳实践） → CURRENT → 日 DIGEST**。原子稿仅作溯源，不必逐篇打开。
 
-- 最新日摘要：[inbox/2026-12-01/DIGEST.md](./inbox/2026-12-01/DIGEST.md)
+- 最新日摘要：[inbox/2026-12-02/DIGEST.md](./inbox/2026-12-02/DIGEST.md)
 - 最近周审计：[audits/2026-11-30.md](./audits/2026-11-30.md)
 
 ### 一句话结论
 
-万相镜头先验实际画幅，Shorts 导流先验权限，数字人口播保留字幕轨；生成区分任务失败与成片报废，短剧变现对账补上媒资与退款，数字人带货核对真实体验。
+商品短片按 SKU 核参考图，个人微短剧先验入口和人审，口播发布前审读音与译音。参考视频报价要对账，观看现金激励归零后重算回报，剪辑导出后复验标识。
 
 ### 当日原子稿（溯源）
 
-- `general`　[万相 2.2 首尾帧成片在剪辑端验收画幅](./inbox/2026-12-01/general-wan-keyframe-export-ratio.md)
-- `platforms`　[YouTube Shorts 的下一集入口先验频道权限和可见性](./inbox/2026-12-01/platforms-youtube-shorts-related-video.md)
-- `types`　[数字人口播用独立字幕轨保留竖屏剪辑余地](./inbox/2026-12-01/types-ims-avatar-editable-caption-track.md)
-- `pipeline`　[混元视频把接口失败与成片报废分开对账](./inbox/2026-12-01/pipeline-hunyuan-billing-failure-vs-discard.md)
-- `growth`　[抖音短剧小程序把媒资账单并入投流复盘](./inbox/2026-12-01/growth-douyin-short-drama-delivery-cost.md)
-- `growth`　[抖音小程序用分账前后退款核对实收](./inbox/2026-12-01/growth-douyin-split-refund-reconciliation.md)
-- `compliance`　[面向美国的数字人带货先核真实使用体验](./inbox/2026-12-01/compliance-ftc-avatar-testimonial-evidence.md)
+- `general`　[商品展示短片先按同一 SKU 审参考图](./inbox/2026-12-02/general-sku-reference.md)
+- `platforms`　[个人上传微短剧先确认专门入口与人审](./inbox/2026-12-02/platforms-microdrama-ugc-review.md)
+- `types`　[中文数字人口播先试听品牌词和金额](./inbox/2026-12-02/types-avatar-pronunciation-preflight.md)
+- `types`　[出海口播先审核自动配音，再放出语言轨](./inbox/2026-12-02/types-youtube-dub-review.md)
+- `pipeline`　[VisionStory 视频先按参考时长报价，再对账](./inbox/2026-12-02/pipeline-visionstory-reference-quote.md)
+- `growth`　[微短剧把观看现金激励单列做零补贴测算](./inbox/2026-12-02/growth-microdrama-cash-reward.md)
+- `compliance`　[用剪辑工具导出后复核生成内容标识](./inbox/2026-12-02/compliance-tool-label-enforcement.md)
 
-扫描账本：[SCAN.md](./inbox/2026-12-01/SCAN.md) · 日目录：[README.md](./inbox/2026-12-01/README.md) · [inbox 指针](./inbox/README.md)
+
+扫描账本：[SCAN.md](./inbox/2026-12-02/SCAN.md) · 日目录：[README.md](./inbox/2026-12-02/README.md) · [inbox 指针](./inbox/README.md)
 
 ## 最近正式发版（稳定快照，不等于每日最新）
 
@@ -49,7 +50,7 @@
 | 知识库总述 | `docs/ai-short-video/README.md` | 用途、维度、节奏、来源约束 |
 | 当前阅读层 | `docs/ai-short-video/CURRENT.md` | 本文件；PLAYBOOK 置顶 + 日 DIGEST + 结论 + 当日原子链接 |
 | Wiki 入口说明 | `docs/ai-short-video/WIKI.md` | Wiki 首页应链到本知识库 |
-| 每日 inbox | `docs/ai-short-video/inbox/` | 2026-09-17 起的扫描草稿；最新为 2026-12-01 |
+| 每日 inbox | `docs/ai-short-video/inbox/` | 2026-09-17 起的扫描草稿；最新为 2026-12-02 |
 | 日摘要 | `docs/ai-short-video/inbox/YYYY-MM-DD/DIGEST.md` | 当日总览；原子稿仅溯源 |
 | 最新正式版本候选 | `docs/ai-short-video/v2026.11.26/` | 本轮复核后的固定快照，待 runner 发布 |
 | 最近正式快照 | `docs/ai-short-video/v2026.11.20/` | 最近完成复核的稳定发版；不替代每日 DIGEST（基线大版为 `v2026.09.13/`） |

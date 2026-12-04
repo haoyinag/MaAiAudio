@@ -13,24 +13,18 @@
 
 默认阅读路径：**PLAYBOOK（全局最佳实践） → CURRENT → 日 DIGEST**。原子稿仅作溯源，不必逐篇打开。
 
-- 最新日摘要：[inbox/2026-12-03/DIGEST.md](./inbox/2026-12-03/DIGEST.md)
+- 最新日摘要：[inbox/2026-12-04/DIGEST.md](./inbox/2026-12-04/DIGEST.md)
 - 最近周审计：[audits/2026-11-30.md](./audits/2026-11-30.md)
 
 ### 一句话结论
 
-图生视频用画面变化验方向，星图投稿逐项验审，数字人口播检查道具重影。声音先分轨验收，卡住的生成任务取消前算积分，短剧旧激励按截止时间切账，仿纪实作品复核虚构演绎呈现。
+在切点验人物状态，在分镜验对白归属；区分 Shorts 的测试边界、国内微短剧分发治理、投流增量和项目回本。
 
 ### 当日原子稿（溯源）
 
-- `general` [图生视频用画面尺度变化验运动方向](./inbox/2026-12-03/general-vidu-motion-direction.md)
-- `platforms` [星图短视频投稿逐项核对任务审核](./inbox/2026-12-03/platforms-xingtu-submission-review.md)
-- `types` [数字人口播道具全程入画并复核重影](./inbox/2026-12-03/types-heygen-prop-continuity.md)
-- `pipeline` [Seed Audio 1.5 按对白和音效分轨验收](./inbox/2026-12-03/pipeline-seed-audio-stem-qc.md)
-- `pipeline` [Runway 卡住任务取消前核算已耗积分](./inbox/2026-12-03/pipeline-runway-cancel-credit.md)
-- `growth` [抖音微短剧旧免分成激励按发生时间切账](./inbox/2026-12-03/growth-douyin-incentive-cutoff.md)
-- `compliance` [仿纪实短视频复核虚构演绎呈现](./inbox/2026-12-03/compliance-fictional-staging-enforcement.md)
+- [六维 7 篇原子稿及已知边界](./inbox/2026-12-04/DIGEST.md)
 
-扫描账本：[SCAN.md](./inbox/2026-12-03/SCAN.md) · 日目录：[README.md](./inbox/2026-12-03/README.md) · [inbox 指针](./inbox/README.md)
+扫描账本：[SCAN.md](./inbox/2026-12-04/SCAN.md) · 日目录：[README.md](./inbox/2026-12-04/README.md) · [inbox 指针](./inbox/README.md)
 
 ## 正式版本候选与已发布快照
 
@@ -50,7 +44,7 @@
 | 知识库总述 | `docs/ai-short-video/README.md` | 用途、维度、节奏、来源约束 |
 | 当前阅读层 | `docs/ai-short-video/CURRENT.md` | 本文件；PLAYBOOK 置顶 + 日 DIGEST + 结论 + 当日原子链接 |
 | Wiki 入口说明 | `docs/ai-short-video/WIKI.md` | Wiki 首页应链到本知识库 |
-| 每日 inbox | `docs/ai-short-video/inbox/` | 2026-09-17 起的扫描草稿；最新为 2026-12-03 |
+| 每日 inbox | `docs/ai-short-video/inbox/` | 2026-09-17 起的扫描草稿；最新为 2026-12-04 |
 | 日摘要 | `docs/ai-short-video/inbox/YYYY-MM-DD/DIGEST.md` | 当日总览；原子稿仅溯源 |
 | 最新正式版本候选 | `docs/ai-short-video/v2026.12.02/` | 本轮复核后的固定快照，待 runner 发布 |
 | 最近正式快照 | `docs/ai-short-video/v2026.11.20/` | 最近完成复核的稳定发版；不替代每日 DIGEST（基线大版为 `v2026.09.13/`） |

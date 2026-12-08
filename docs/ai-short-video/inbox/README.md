@@ -4,7 +4,7 @@
 
 ## 最新可读
 
-- [2026-12-07/DIGEST.md](./2026-12-07/DIGEST.md)（全局当下最佳实践汇总见 [`../PLAYBOOK.md`](../PLAYBOOK.md)）
+- [2026-12-08/DIGEST.md](./2026-12-08/DIGEST.md)（全局当下最佳实践汇总见 [`../PLAYBOOK.md`](../PLAYBOOK.md)）
 
 ## 用法
 
@@ -20,6 +20,7 @@
 
 ## 扫描索引
 
+- [2026-12-08](./2026-12-08/README.md)（SCAN + DIGEST + 六维 6 篇普通原子稿）
 - [2026-12-07](./2026-12-07/README.md)（SCAN + DIGEST + 六维 7 篇普通原子稿）
 - [2026-12-04](./2026-12-04/README.md)（SCAN + DIGEST + 六维 7 篇普通原子稿）
 - [2026-12-03](./2026-12-03/README.md)（SCAN + DIGEST + 六维 7 篇普通原子稿）

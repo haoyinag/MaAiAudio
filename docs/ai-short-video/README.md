@@ -43,7 +43,7 @@
 - 当前版本指针：[CURRENT.md](./CURRENT.md)
 - 最新正式版本候选：[v2026.12.08/CHANGELOG.md](./v2026.12.08/CHANGELOG.md)
 - 最近已发布正式版摘要：[v2026.11.20/CHANGELOG.md](./v2026.11.20/CHANGELOG.md)（上一版：[v2026.11.14/CHANGELOG.md](./v2026.11.14/CHANGELOG.md)；基线大版：[v2026.09.13/CHANGELOG.md](./v2026.09.13/CHANGELOG.md)）
-- 最新日摘要：[inbox/2026-12-08/DIGEST.md](./inbox/2026-12-08/DIGEST.md)
+- 最新日摘要：[inbox/2026-12-09/DIGEST.md](./inbox/2026-12-09/DIGEST.md)
 - 扫描草稿暂存：[inbox/README.md](./inbox/README.md)
 - v0 脚手架（历史）：[v0/README.md](./v0/README.md)
 - Wiki 入口约定：[WIKI.md](./WIKI.md)

@@ -13,18 +13,18 @@
 
 默认阅读路径：**PLAYBOOK（全局最佳实践） → CURRENT → 日 DIGEST**。原子稿仅作溯源，不必逐篇打开。
 
-- 最新日摘要：[inbox/2026-12-08/DIGEST.md](./inbox/2026-12-08/DIGEST.md)
+- 最新日摘要：[inbox/2026-12-09/DIGEST.md](./inbox/2026-12-09/DIGEST.md)
 - 最近周审计：[audits/2026-11-30.md](./audits/2026-11-30.md)
 
 ### 一句话结论
 
-HappyWan 延长按方向估算计费；频道停权申诉先保全制作证据，TikTok 退单按订单核对广告费返还。
+区分故事板与角色参考，竖屏重构图后复查软转场，批量渲染前拦截超长；挂载核对工具来源，换脸核对底片授权，投流预算按实收。
 
 ### 当日原子稿（溯源）
 
-- [六维 6 篇原子稿及已知边界](./inbox/2026-12-08/DIGEST.md)
+- [六维 6 篇原子稿及已知边界](./inbox/2026-12-09/DIGEST.md)
 
-扫描账本：[SCAN.md](./inbox/2026-12-08/SCAN.md) · 日目录：[README.md](./inbox/2026-12-08/README.md) · [inbox 指针](./inbox/README.md)
+扫描账本：[SCAN.md](./inbox/2026-12-09/SCAN.md) · 日目录：[README.md](./inbox/2026-12-09/README.md) · [inbox 指针](./inbox/README.md)
 
 ## 正式版本候选与已发布快照
 
@@ -44,7 +44,7 @@ HappyWan 延长按方向估算计费；频道停权申诉先保全制作证据�
 | 知识库总述 | `docs/ai-short-video/README.md` | 用途、维度、节奏、来源约束 |
 | 当前阅读层 | `docs/ai-short-video/CURRENT.md` | 本文件；PLAYBOOK 置顶 + 日 DIGEST + 结论 + 当日原子链接 |
 | Wiki 入口说明 | `docs/ai-short-video/WIKI.md` | Wiki 首页应链到本知识库 |
-| 每日 inbox | `docs/ai-short-video/inbox/` | 2026-09-17 起的扫描草稿；最新为 2026-12-08 |
+| 每日 inbox | `docs/ai-short-video/inbox/` | 2026-09-17 起的扫描草稿；最新为 2026-12-09 |
 | 日摘要 | `docs/ai-short-video/inbox/YYYY-MM-DD/DIGEST.md` | 当日总览；原子稿仅溯源 |
 | 最新正式版本候选 | `docs/ai-short-video/v2026.12.08/` | 本轮复核后的固定快照，待 runner 发布 |
 | 最近正式快照 | `docs/ai-short-video/v2026.11.20/` | 最近完成复核的稳定发版；不替代每日 DIGEST（基线大版为 `v2026.09.13/`） |

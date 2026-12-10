@@ -1,11 +1,13 @@
 # 当前版本
 
-> **实操主入口：** [PLAYBOOK.md](./PLAYBOOK.md)
+> **实操主入口：** [PLAYBOOK.md](./PLAYBOOK.md) · **最小真实闭环 Demo：** [demos/README.md](./demos/README.md)
 
 ## 当下全局最佳实践手册（实操置顶）
 
 - **唯一当前最佳实践主文档**：[PLAYBOOK.md](./PLAYBOOK.md)
   - 持续整合全库已核验的**端到端 7 步制作 SOP、主流模型分镜路由表、四大赛道作战卡、8 大行业困境与避坑边界、变现分账模型与上线前 10 项门禁清单**。日常动手做视频请直接查阅该手册。
+- **最小真实闭环 Demo（Quickstart）**：[demos/README.md](./demos/README.md)
+  - 与四大作战卡一一对应的 15 秒 / 3 镜可复制脚手架，随每日/三日核验结论联动更新，保留 `[实测]` 笔记。
 
 ---
 
@@ -41,6 +43,7 @@
 | 用途 | 相对路径 | 说明 |
 | --- | --- | --- |
 | 全局最佳实践手册 | `docs/ai-short-video/PLAYBOOK.md` | 面向实操的唯一当下最佳实践主文档（随版本滚动更新） |
+| 最小真实闭环 Demo | `docs/ai-short-video/demos/` | 与四大作战卡一一对应的 15 秒可复制脚手架（随每日/三日核验联动更新） |
 | 知识库总述 | `docs/ai-short-video/README.md` | 用途、维度、节奏、来源约束 |
 | 当前阅读层 | `docs/ai-short-video/CURRENT.md` | 本文件；PLAYBOOK 置顶 + 日 DIGEST + 结论 + 当日原子链接 |
 | Wiki 入口说明 | `docs/ai-short-video/WIKI.md` | Wiki 首页应链到本知识库 |

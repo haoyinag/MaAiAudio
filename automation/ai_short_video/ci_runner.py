@@ -102,9 +102,10 @@ def validate(mode: str, run_date: date) -> list[str]:
         if missing:
             raise CiError(f"Daily output is missing required files: {missing}")
     if mode == "release" and paths:
-        playbook = DOCS_ROOT / "PLAYBOOK.md"
-        if not playbook.exists():
-            raise CiError("Release output is missing required file: docs/ai-short-video/PLAYBOOK.md")
+        required_release = [DOCS_ROOT / "PLAYBOOK.md", DOCS_ROOT / "demos" / "README.md"]
+        missing_release = [str(path.relative_to(ROOT)) for path in required_release if not path.exists()]
+        if missing_release:
+            raise CiError(f"Release output is missing required files: {missing_release}")
     return paths
 
 

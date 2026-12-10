@@ -7,9 +7,10 @@
 ## 怎么读
 
 1. **做视频实操前先读（持续滚动）**：[当下全局最佳实践手册 PLAYBOOK.md](./PLAYBOOK.md)（整合所有已核验版本的端到端工作流、模型路由、困境边界与变现分账）
-2. **看每日最新情报（可能尚未进入正式版）**：打开 [CURRENT.md](./CURRENT.md) 或直接读最新 [日摘要（2026-12-10）](./inbox/2026-12-10/DIGEST.md)
-3. **看[本轮正式版本候选](./v2026.12.08/README.md)和最近已发布正式快照**：读 [已发布版摘要 v2026.11.20/CHANGELOG.md](./v2026.11.20/CHANGELOG.md) 及 [基线大版 v2026.09.13/CHANGELOG.md](./v2026.09.13/CHANGELOG.md)
-4. **查原始证据与参数细节**：按链接下钻原子稿；inbox INDEX 与日目录仅溯源
+2. **新手最快上手（15 秒最小真实闭环）**：[四大赛道可复制 Demo](./demos/README.md)（随每日/三日已核验更新自动同步，保留 `[实测]` 笔记）
+3. **看每日最新情报（可能尚未进入正式版）**：打开 [CURRENT.md](./CURRENT.md) 或直接读最新 [日摘要（2026-12-10）](./inbox/2026-12-10/DIGEST.md)
+4. **看[本轮正式版本候选](./v2026.12.08/README.md)和最近已发布正式快照**：读 [已发布版摘要 v2026.11.20/CHANGELOG.md](./v2026.11.20/CHANGELOG.md) 及 [基线大版 v2026.09.13/CHANGELOG.md](./v2026.09.13/CHANGELOG.md)
+5. **查原始证据与参数细节**：按链接下钻原子稿；inbox INDEX 与日目录仅溯源
 
 ## 知识维度
 
@@ -26,8 +27,8 @@
 
 ## 版本节奏
 
-- **每日巡扫**：先写六维 `SCAN.md` 账本（含正向技巧、工作流、行业困境与变现），再把通过分层核验的线索写成 inbox 原子稿与 `DIGEST.md`，先入库、后定稿。
-- **约每 3 天发一版**：将已核验条目并入 `vN/`，同步滚动更新 [PLAYBOOK.md](./PLAYBOOK.md) 与 [CURRENT.md](./CURRENT.md)。
+- **每日巡扫**：先写六维 `SCAN.md` 账本（含正向技巧、工作流、行业困境与变现），再把通过分层核验的线索写成 inbox 原子稿与 `DIGEST.md`；若当日核验内容直接影响某赛道最小闭环，同步精准更新 [demos/](./demos/README.md)。
+- **约每 3 天发一版**：将已核验条目并入 `vN/`，同步滚动更新 [PLAYBOOK.md](./PLAYBOOK.md)、[demos/](./demos/README.md) 与 [CURRENT.md](./CURRENT.md)。
 - 旧版本目录保留，便于对照与回滚阅读，不原地改写已发布条目的事实结论。
 
 ## 来源与写作约束
@@ -40,6 +41,7 @@
 ## 快速导航
 
 - 当下全局最佳实践手册：[PLAYBOOK.md](./PLAYBOOK.md)
+- 最小真实闭环 Demo：[demos/README.md](./demos/README.md)
 - 当前版本指针：[CURRENT.md](./CURRENT.md)
 - 最新正式版本候选：[v2026.12.08/CHANGELOG.md](./v2026.12.08/CHANGELOG.md)
 - 最近已发布正式版摘要：[v2026.11.20/CHANGELOG.md](./v2026.11.20/CHANGELOG.md)（上一版：[v2026.11.14/CHANGELOG.md](./v2026.11.14/CHANGELOG.md)；基线大版：[v2026.09.13/CHANGELOG.md](./v2026.09.13/CHANGELOG.md)）

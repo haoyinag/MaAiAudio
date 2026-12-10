@@ -1,3 +1,5 @@
+**中文** | [English](./en/README.md)
+
 # 最小真实闭环 Demo（Quickstart Demos）
 
 > **定位**：与 [PLAYBOOK.md](../PLAYBOOK.md)「四、四大主流赛道作战卡」一一对应的**面向零基础新手的最小可复现实战脚手架**。

@@ -1,3 +1,5 @@
+**中文** | [English](./en/D-faceless-shorts-15s.md)
+
 # Demo D：无脸知识号 / Shorts — 15 秒 / 3 镜新手最小闭环
 
 > **适合谁**：不想露脸、不想操心“主角换脸”问题，想做科普/冷知识/商业拆解类竖屏短视频（抖音 / 视频号 / YouTube Shorts / TikTok）的新手。

@@ -1,3 +1,5 @@
+**中文** | [English](./README.en.md)
+
 AI短视频经验积累
 
 知识库入口：[docs/ai-short-video](./docs/ai-short-video/README.md)

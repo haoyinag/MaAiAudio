@@ -1,3 +1,5 @@
+**中文** | [English](./PLAYBOOK.en.md)
+
 # AI 短视频 / 短剧当下最佳实践手册（Living Playbook）
 
 > **定位**：本文件是面向实操创作的**全局唯一当前最佳实践主文档（Single Source of Truth）**。

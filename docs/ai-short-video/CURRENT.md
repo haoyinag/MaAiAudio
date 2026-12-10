@@ -1,3 +1,5 @@
+**中文** | [English](./CURRENT.en.md)
+
 # 当前版本
 
 > **实操主入口：** [PLAYBOOK.md](./PLAYBOOK.md) · **最小真实闭环 Demo：** [demos/README.md](./demos/README.md)

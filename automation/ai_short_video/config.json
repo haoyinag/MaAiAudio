@@ -1,6 +1,6 @@
 {
   "timezone": "Asia/Shanghai",
-  "domestic_ratio": 0.65,
+  "domestic_ratio": 0.6,
   "max_candidates": 72,
   "min_candidates_per_dimension": 8,
   "lookback_hours": 48,

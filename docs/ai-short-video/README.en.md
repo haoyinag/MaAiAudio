@@ -2,7 +2,7 @@
 
 # AI Short-Video / Micro-Drama Knowledge Base
 
-> Synced-With: 2026-12-10 | Authoritative Chinese source: [README.md](./README.md)
+> Synced-With: 2026-12-11 | Authoritative Chinese source: [README.md](./README.md)
 
 Continuously collects, verifies, and synthesizes **AI short-video** and **AI micro-drama** production workflows, industry pitfalls, monetization models, and compliance rules across domestic and overseas platforms (**60:40** discovery balance).
 

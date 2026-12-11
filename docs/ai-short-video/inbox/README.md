@@ -2,9 +2,11 @@
 
 每日巡扫到的线索先写在本目录，**不定稿、不直接当作正式条目**。默认阅读入口是各日 `DIGEST.md`；原子稿仅溯源。
 
+实操入口 · [PLAYBOOK](../PLAYBOOK.md) · [English Playbook](../PLAYBOOK.en.md) · [最小闭环 Demo](../demos/README.md)
+
 ## 最新可读
 
-- [2026-12-10/DIGEST.md](./2026-12-10/DIGEST.md)（全局当下最佳实践汇总见 [`../PLAYBOOK.md`](../PLAYBOOK.md)）
+- [2026-12-11/DIGEST.md](./2026-12-11/DIGEST.md)
 
 ## 用法
 
@@ -20,7 +22,9 @@
 
 ## 扫描索引
 
+- [2026-12-11](./2026-12-11/README.md)（SCAN + DIGEST + 六维 9 篇普通原子稿）
 - [2026-12-10](./2026-12-10/README.md)（SCAN + DIGEST + 六维 6 篇普通原子稿）
+- [2026-12-09](./2026-12-09/README.md)（SCAN + DIGEST + 六维 6 篇普通原子稿）
 - [2026-12-08](./2026-12-08/README.md)（SCAN + DIGEST + 六维 6 篇普通原子稿）
 - [2026-12-07](./2026-12-07/README.md)（SCAN + DIGEST + 六维 7 篇普通原子稿）
 - [2026-12-04](./2026-12-04/README.md)（SCAN + DIGEST + 六维 7 篇普通原子稿）

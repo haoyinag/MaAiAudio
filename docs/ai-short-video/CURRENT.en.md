@@ -2,7 +2,7 @@
 
 # Current Version & Latest Pointer
 
-> Synced-With: 2026-12-10 | **Primary Entry:** [PLAYBOOK.en.md](./PLAYBOOK.en.md) · **15s Quickstart Demos:** [demos/en/README.md](./demos/en/README.md)
+> Synced-With: 2026-12-11 | **Primary Entry:** [PLAYBOOK.en.md](./PLAYBOOK.en.md) · **15s Quickstart Demos:** [demos/en/README.md](./demos/en/README.md)
 
 ## Living Best-Practice Playbook (Pinned)
 
@@ -13,18 +13,18 @@
 
 ---
 
-## Latest Daily Increment (`2026-12-10`)
+## Latest Daily Increment (`2026-12-11`)
 
 Default reading path: **PLAYBOOK → CURRENT → Daily DIGEST**. Raw atoms are for provenance only.
 
-- Latest Daily Digest (ZH provenance): [inbox/2026-12-10/DIGEST.md](./inbox/2026-12-10/DIGEST.md)
+- Latest Daily Digest (ZH provenance): [inbox/2026-12-11/DIGEST.md](./inbox/2026-12-11/DIGEST.md)
 - Latest Weekly Audit (ZH provenance): [audits/2026-11-30.md](./audits/2026-11-30.md)
 
 ### One-Line Summary
 
-For Kling motion control, verify subject orientation before binding faces; check dual permissions and QR handoff for Douyin web uploads; audition human voice performance before digital-human lip-sync; stage-review Tencent Cloud doc-to-video outputs; reconcile ad reports by store attribution; and verify escalated review status for Hongguo projects.
+Budget HappyWan shots for dialogue and action, verify transcoding and public visibility separately, review dubbed lines against their cues, and resume post-production from the failed stage. Track short-drama pilot spending and affiliate bonuses separately. Keep evidence for UK product claims and Philippine TikTok Shop originality appeals.
 
-Scan ledger: [SCAN.md](./inbox/2026-12-10/SCAN.md) · Day index: [README.md](./inbox/2026-12-10/README.md) · [Inbox Pointer](./inbox/README.md)
+Scan ledger: [SCAN.md](./inbox/2026-12-11/SCAN.md) · Day index: [README.md](./inbox/2026-12-11/README.md) · [Inbox Pointer](./inbox/README.md)
 
 ## Release Snapshots
 

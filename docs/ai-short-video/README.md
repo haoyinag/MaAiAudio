@@ -10,7 +10,7 @@
 
 1. **做视频实操前先读（持续滚动）**：[当下全局最佳实践手册 PLAYBOOK.md](./PLAYBOOK.md)（整合所有已核验版本的端到端工作流、模型路由、困境边界与变现分账）
 2. **新手最快上手（15 秒最小真实闭环）**：[四大赛道可复制 Demo](./demos/README.md)（随每日/三日已核验更新自动同步，保留 `[实测]` 笔记）
-3. **看每日最新情报（可能尚未进入正式版）**：打开 [CURRENT.md](./CURRENT.md) 或直接读最新 [日摘要（2026-12-10）](./inbox/2026-12-10/DIGEST.md)
+3. **看每日最新情报（可能尚未进入正式版）**：打开 [CURRENT.md](./CURRENT.md) 或直接读最新 [日摘要（2026-12-11）](./inbox/2026-12-11/DIGEST.md)
 4. **看[本轮正式版本候选](./v2026.12.08/README.md)和最近已发布正式快照**：读 [已发布版摘要 v2026.11.20/CHANGELOG.md](./v2026.11.20/CHANGELOG.md) 及 [基线大版 v2026.09.13/CHANGELOG.md](./v2026.09.13/CHANGELOG.md)
 5. **查原始证据与参数细节**：按链接下钻原子稿；inbox INDEX 与日目录仅溯源
 
@@ -47,7 +47,7 @@
 - 当前版本指针：[CURRENT.md](./CURRENT.md)
 - 最新正式版本候选：[v2026.12.08/CHANGELOG.md](./v2026.12.08/CHANGELOG.md)
 - 最近已发布正式版摘要：[v2026.11.20/CHANGELOG.md](./v2026.11.20/CHANGELOG.md)（上一版：[v2026.11.14/CHANGELOG.md](./v2026.11.14/CHANGELOG.md)；基线大版：[v2026.09.13/CHANGELOG.md](./v2026.09.13/CHANGELOG.md)）
-- 最新日摘要：[inbox/2026-12-10/DIGEST.md](./inbox/2026-12-10/DIGEST.md)
+- 最新日摘要：[inbox/2026-12-11/DIGEST.md](./inbox/2026-12-11/DIGEST.md)
 - 扫描草稿暂存：[inbox/README.md](./inbox/README.md)
 - v0 脚手架（历史）：[v0/README.md](./v0/README.md)
 - Wiki 入口约定：[WIKI.md](./WIKI.md)

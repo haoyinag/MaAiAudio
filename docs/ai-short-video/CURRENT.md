@@ -17,18 +17,18 @@
 
 默认阅读路径：**PLAYBOOK（全局最佳实践） → CURRENT → 日 DIGEST**。原子稿仅作溯源，不必逐篇打开。
 
-- 最新日摘要：[inbox/2026-12-11/DIGEST.md](./inbox/2026-12-11/DIGEST.md)
+- 最新日摘要：[inbox/2026-12-14/DIGEST.md](./inbox/2026-12-14/DIGEST.md)
 - 最近周审计：[audits/2026-11-30.md](./audits/2026-11-30.md)
 
 ### 一句话结论
 
-按台词与动作分配 HappyWan 镜头时长，分开验证上传、转码与公开状态，逐句验收多语配音，从失败阶段恢复后期任务。短剧小样预算与实际支出分账，活动奖金按资格入账，英国商品画面及菲律宾原创申诉分别留证。
+固定机位用场景参照物验收位移，多语短片分开验收译声、口型和混音。快手挂载核对真实落地页，视频重试按任务终态和用量对账。分别核算日活人日与净回款，留存短剧权属，并把合成信号检测视为有限证据。
 
 ### 当日原子稿（溯源）
 
-- [六维 9 篇原子稿及已知边界](./inbox/2026-12-11/DIGEST.md)
+- [六维 9 篇原子稿及已知边界](./inbox/2026-12-14/DIGEST.md)
 
-扫描账本：[SCAN.md](./inbox/2026-12-11/SCAN.md) · 日目录：[README.md](./inbox/2026-12-11/README.md) · [inbox 指针](./inbox/README.md)
+扫描账本：[SCAN.md](./inbox/2026-12-14/SCAN.md) · 日目录：[README.md](./inbox/2026-12-14/README.md) · [inbox 指针](./inbox/README.md)
 
 ## 正式版本候选与已发布快照
 
@@ -49,7 +49,7 @@
 | 知识库总述 | `docs/ai-short-video/README.md` | 用途、维度、节奏、来源约束 |
 | 当前阅读层 | `docs/ai-short-video/CURRENT.md` | 本文件；PLAYBOOK 置顶 + 日 DIGEST + 结论 + 当日原子链接 |
 | Wiki 入口说明 | `docs/ai-short-video/WIKI.md` | Wiki 首页应链到本知识库 |
-| 每日 inbox | `docs/ai-short-video/inbox/` | 2026-09-17 起的扫描草稿；最新为 2026-12-11 |
+| 每日 inbox | `docs/ai-short-video/inbox/` | 2026-09-17 起的扫描草稿；最新为 2026-12-14 |
 | 日摘要 | `docs/ai-short-video/inbox/YYYY-MM-DD/DIGEST.md` | 当日总览；原子稿仅溯源 |
 | 最新正式版本候选 | `docs/ai-short-video/v2026.12.08/` | 本轮复核后的固定快照，待 runner 发布 |
 | 最近正式快照 | `docs/ai-short-video/v2026.11.20/` | 最近完成复核的稳定发版；不替代每日 DIGEST（基线大版为 `v2026.09.13/`） |

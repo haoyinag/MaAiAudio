@@ -2,7 +2,7 @@
 
 # 15-Second Minimal Reproducible Demos (Quickstart)
 
-> Synced-With: 2026-12-10 | Authoritative Chinese index: [demos/README.md](../README.md)
+> Synced-With: 2026-12-14 | Authoritative Chinese index: [demos/README.md](../README.md)
 >
 > **Purpose**: Beginner-friendly, copy-pasteable **15-second / 3-shot** starter workflows mapped 1:1 to the four track battle cards in [PLAYBOOK.en.md](../../PLAYBOOK.en.md). Each demo includes a **Mermaid flowchart, per-step recommended tools & active versions, key settings, copy-paste English prompts, beginner troubleshooting, and a pass/fail checklist** so you can ship your first test clip in ~15 minutes at minimal credit cost.
 
@@ -25,3 +25,5 @@
 2. **3-Day Release Sync (`release`)**: Reviews and aligns all four ZH & EN demos with the updated `PLAYBOOK.md/.en.md`.
 3. **Weekly Audit (`audit`)**: Checks for retired models/endpoints, broken links, and ZH/EN `Synced-With` drift.
 4. **Field-Tested Protection (`[Field-Tested]`)**: Automation must **never delete or overwrite** user `[Field-Tested]` notes or `[Verified]` status badges.
+
+Latest routing, prompt and preflight review · [v2026.12.14](../../v2026.12.14/CHANGELOG.en.md)

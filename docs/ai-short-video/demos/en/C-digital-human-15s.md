@@ -4,7 +4,7 @@
 
 > **Best for**: Beginners making product explainers, TikTok Shop clips, or talking-head videos without filming on camera every time—while staying 100% compliant on likeness and real product proof.
 > - **Battle Card**: [PLAYBOOK.en.md · Card C](../../PLAYBOOK.en.md#card-c-digital-human-talking-heads--e-commerce-video--live)
-> - **Status**: `[Scaffold · Untested]` · **Synced-With**: 2026-12-10
+> - **Status**: `[Scaffold · Untested]` · **Synced-With**: 2026-12-14
 > - **Est. Time**: 15–20 min · **Output**: One `9:16` vertical, 15-second talking-head + real product B-roll clip
 
 ---
@@ -105,8 +105,11 @@ Vertical 9:16 medium close-up, locked camera in a bright natural-light home stud
 
 ---
 
+- For HeyGen Studio Voice Mirroring, use an authorized clean single-speaker recording and preview emphasis and pauses. For UK ads, match the actual SKU and substantiate depicted and spoken performance. [types](../../v2026.12.14/dimensions/types/highlights.md) · [UK advertising](../../v2026.12.14/dimensions/compliance/highlights.md)
+
 ## 6. Change Log (Latest 3 Entries)
 
+- `2026-12-14` | Aligned routing and preflight with the release evidence. [Release review](../../v2026.12.14/README.md)
 - `2026-12-10` | Initialized bilingual EN 15s digital-human commerce demo synced with `v2026.12.08`.
 
 ---

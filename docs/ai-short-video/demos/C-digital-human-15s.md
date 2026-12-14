@@ -111,8 +111,11 @@ flowchart LR
 
 ---
 
+- HeyGen Studio Voice Mirroring 使用授权单人净声，先试听重音和停顿。英国商品广告逐镜核对实际 SKU 与画面、口播可举证的性能。 [types](../v2026.12.14/dimensions/types/highlights.md) · [英国广告](../v2026.12.14/dimensions/compliance/highlights.md)
+
 ## 六、 变更记录（自动任务按需滚动保留最近 3 条）
 
+- `2026-12-14` | 按本轮证据同步制作与上线验收。 [本轮复核](../v2026.12.14/README.md)
 - `2026-12-10` | 升级为新手友好版：新增 Mermaid 流程图、内置免版权虚拟主播底图生成 Prompt、每步工具版本推荐与翻车急救（对齐 `v2026.12.08`）。
 
 ---

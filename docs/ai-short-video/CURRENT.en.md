@@ -28,7 +28,8 @@ Scan ledger: [SCAN.md](./inbox/2026-12-14/SCAN.md) · Day index: [README.md](./i
 
 ## Release Snapshots
 
-- Latest 3-Day Release Candidate: **[v2026.12.08](./v2026.12.08/CHANGELOG.en.md)** ([ZH CHANGELOG](./v2026.12.08/CHANGELOG.md) · [Dimensions](./v2026.12.08/dimensions/README.md))
+- Latest 3-Day Release Candidate: **[v2026.12.14](./v2026.12.14/CHANGELOG.en.md)** ([ZH CHANGELOG](./v2026.12.14/CHANGELOG.md) · [Dimensions](./v2026.12.14/dimensions/README.md))
+- Previous candidate: [v2026.12.08](./v2026.12.08/CHANGELOG.en.md)
 - Recent Published Snapshot: **[v2026.11.20](./v2026.11.20/CHANGELOG.md)**
 - Baseline Release: **[v2026.09.13](./v2026.09.13/CHANGELOG.md)**
 

@@ -2,7 +2,7 @@
 
 # Current Version & Latest Pointer
 
-> Synced-With: 2026-12-14 | **Primary Entry:** [PLAYBOOK.en.md](./PLAYBOOK.en.md) · **15s Quickstart Demos:** [demos/en/README.md](./demos/en/README.md)
+> Synced-With: 2026-12-15 | **Primary Entry:** [PLAYBOOK.en.md](./PLAYBOOK.en.md) · **15s Quickstart Demos:** [demos/en/README.md](./demos/en/README.md)
 
 ## Living Best-Practice Playbook (Pinned)
 
@@ -13,18 +13,18 @@
 
 ---
 
-## Latest Daily Increment (`2026-12-14`)
+## Latest Daily Increment (`2026-12-15`)
 
 Default reading path: **PLAYBOOK → CURRENT → Daily DIGEST**. Raw atoms are for provenance only.
 
-- Latest Daily Digest (ZH provenance): [inbox/2026-12-14/DIGEST.md](./inbox/2026-12-14/DIGEST.md)
+- Latest Daily Digest (ZH provenance): [inbox/2026-12-15/DIGEST.md](./inbox/2026-12-15/DIGEST.md)
 - Latest Weekly Audit (ZH provenance): [audits/2026-11-30.md](./audits/2026-11-30.md)
 
 ### One-Line Summary
 
-Use scene landmarks to verify movement in fixed shots, and review translated speech, lip sync, and the final mix separately. Check the live Kuaishou landing page and reconcile video retries against final job status and usage. Track billed user-days separately from net receipts, document drama rights, and account for the limits of synthetic-media detection.
+Thirteen findings span all six dimensions. Check each camera move against its intended endpoint and choose avatar references by gesture needs. Budget each Alibaba Cloud IMS edit by output and render Premiere generative extensions before project handoff. Track Douyin share and anchor receipts separately. Reconcile YouTube Shopping commissions by purchase date and fulfilling seller, and account for the music subscription payout change for fully AI-generated tracks. Disclose material brand relationships in both speech and visuals for U.S. audiovisual endorsements.
 
-Scan ledger: [SCAN.md](./inbox/2026-12-14/SCAN.md) · Day index: [README.md](./inbox/2026-12-14/README.md) · [Inbox Pointer](./inbox/README.md)
+Scan ledger: [SCAN.md](./inbox/2026-12-15/SCAN.md) · Day index: [README.md](./inbox/2026-12-15/README.md) · [Inbox Pointer](./inbox/README.md)
 
 ## Release Snapshots
 

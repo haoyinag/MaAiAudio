@@ -4,7 +4,7 @@
 
 > **Best for**: Beginners making product explainers, TikTok Shop clips, or talking-head videos without filming on camera every time—while staying 100% compliant on likeness and real product proof.
 > - **Battle Card**: [PLAYBOOK.en.md · Card C](../../PLAYBOOK.en.md#card-c-digital-human-talking-heads--e-commerce-video--live)
-> - **Status**: `[Scaffold · Untested]` · **Synced-With**: 2026-12-15
+> - **Status**: `[Scaffold · Untested]` · **Synced-With**: 2026-12-16
 > - **Est. Time**: 15–20 min · **Output**: One `9:16` vertical, 15-second talking-head + real product B-roll clip
 
 ---
@@ -85,6 +85,7 @@ Vertical 9:16 medium close-up, locked camera in a bright natural-light home stud
   2. **Insert real product proof (essential)**: Film **2–3 seconds of the actual physical product** on your phone and cut it in (or picture-in-picture) between `5–11s` when stating dimensions/features so viewers see the real SKU.
   3. Generate an independent caption track and double-check all numbers, units, and claims against your product listing / landing page.
   4. **Disclosure**: Enable **`AI-generated`** disclosure on TikTok / YouTube / EU (and keep visible first-contact disclosure for EU audiences); for domestic China posts, select the mandatory AI tag and add a visible corner notice.
+     - For a commissioned review promoting a product in mainland China with a shopping link or another way to buy, prominently label the video “广告” (advertisement). Preview it on a phone with the product card visible. Keep both the ad label and the AI notice clear of captions and controls.
   5. If the U.S. endorsement in Step 1 requires a disclosure, show matching text when viewers first see and hear the recommendation. Preview the vertical export. Give viewers time to read the text, use strong contrast, and keep it clear of product cards, controls, and spec captions. Check it once muted and once with sound.
 - **Output**: Export **`commerce_demo_15s.mp4`**.
 
@@ -111,9 +112,9 @@ Vertical 9:16 medium close-up, locked camera in a bright natural-light home stud
 
 ## 6. Change Log (Latest 3 Entries)
 
+- `2026-12-16` | Added the mainland China ad-label check for commissioned reviews with a purchase link. [Hebi enforcement case](../../inbox/2026-12-16/compliance-douyin-commissioned-review.md)
 - `2026-12-15` | Added spoken and visible brand-relationship disclosures for U.S. endorsements, from script to export. [FTC evidence](../../inbox/2026-12-15/compliance-ftc-endorsement-disclosure.md)
 - `2026-12-14` | Aligned routing and preflight with the release evidence. [Release review](../../v2026.12.14/README.md)
-- `2026-12-10` | Initialized bilingual EN 15s digital-human commerce demo synced with `v2026.12.08`.
 
 ---
 

@@ -17,18 +17,18 @@
 
 默认阅读路径：**PLAYBOOK（全局最佳实践） → CURRENT → 日 DIGEST**。原子稿仅作溯源，不必逐篇打开。
 
-- 最新日摘要：[inbox/2026-12-15/DIGEST.md](./inbox/2026-12-15/DIGEST.md)
+- 最新日摘要：[inbox/2026-12-16/DIGEST.md](./inbox/2026-12-16/DIGEST.md)
 - 最近周审计：[audits/2026-11-30.md](./audits/2026-11-30.md)
 
 ### 一句话结论
 
-13 篇原子稿覆盖六维。组合运镜逐步验落点，数字人口播按手势需求选参考。阿里云 IMS 普通剪辑按成片分别计时，Premiere 工程交接前需固化生成式延长段。抖音分记分享和挂载回执。YouTube Shopping 按购买日和履约卖家核佣，全 AI 曲目另计音乐订阅分配风险。美国商业带货的声画推荐在片内同步披露品牌关系。
+PixVerse V7 按参考视频合计时长取整计费，阿里云 IMS 已执行的字幕提取即使为空也计费。抖音小程序锚点要直达文案承诺的服务。B 站充电按实际提现核回款；短剧培训的接单承诺要查到委托和付款。国内受托体验带货附购买入口时，在发布画面显著标明“广告”，已同步数字人 Demo。
 
 ### 当日原子稿（溯源）
 
-- [六维 13 篇原子稿及已知边界](./inbox/2026-12-15/DIGEST.md)
+- [六维 12 篇原子稿及已知边界](./inbox/2026-12-16/DIGEST.md)
 
-扫描账本：[SCAN.md](./inbox/2026-12-15/SCAN.md) · 日目录：[README.md](./inbox/2026-12-15/README.md) · [inbox 指针](./inbox/README.md)
+扫描账本：[SCAN.md](./inbox/2026-12-16/SCAN.md) · 日目录：[README.md](./inbox/2026-12-16/README.md) · [inbox 指针](./inbox/README.md)
 
 ## 正式版本候选与已发布快照
 
@@ -49,7 +49,7 @@
 | 知识库总述 | `docs/ai-short-video/README.md` | 用途、维度、节奏、来源约束 |
 | 当前阅读层 | `docs/ai-short-video/CURRENT.md` | 本文件；PLAYBOOK 置顶 + 日 DIGEST + 结论 + 当日原子链接 |
 | Wiki 入口说明 | `docs/ai-short-video/WIKI.md` | Wiki 首页应链到本知识库 |
-| 每日 inbox | `docs/ai-short-video/inbox/` | 2026-09-17 起的扫描草稿；最新为 2026-12-15 |
+| 每日 inbox | `docs/ai-short-video/inbox/` | 2026-09-17 起的扫描草稿；最新为 2026-12-16 |
 | 日摘要 | `docs/ai-short-video/inbox/YYYY-MM-DD/DIGEST.md` | 当日总览；原子稿仅溯源 |
 | 最新正式版本候选 | `docs/ai-short-video/v2026.12.14/` | 本轮复核后的固定快照，待 runner 发布 |
 | 最近正式快照 | `docs/ai-short-video/v2026.11.20/` | 最近完成复核的稳定发版；不替代每日 DIGEST（基线大版为 `v2026.09.13/`） |

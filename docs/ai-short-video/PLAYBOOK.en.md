@@ -2,11 +2,11 @@
 
 # AI Short-Video & Micro-Drama Living Playbook
 
-> Synced-With: 2026-12-10 | Authoritative Chinese source: [PLAYBOOK.md](./PLAYBOOK.md)
+> Synced-With: 2026-12-14 | Authoritative Chinese source: [PLAYBOOK.md](./PLAYBOOK.md)
 >
 > **Purpose**: The single up-to-date operational truth for producing and monetizing AI short videos and micro-dramas across **domestic (60%) and overseas (40%)** platforms. Updated on every formal release while retiring obsolete methods.
-> - **Data Baseline**: `v2026.09.13` + `v2026.11.14` + `v2026.11.20` + `v2026.11.26` + `v2026.12.02` + `v2026.12.08`
-> - **Companion Links**: [15s Quickstart Demos (demos/en/)](./demos/en/README.md) · [Current Pointer (CURRENT.en.md)](./CURRENT.en.md) · [Latest Release Summary (v2026.12.08)](./v2026.12.08/CHANGELOG.en.md)
+> - **Data Baseline**: `v2026.09.13` + `v2026.11.14` + `v2026.11.20` + `v2026.11.26` + `v2026.12.02` + `v2026.12.08` + `v2026.12.14`
+> - **Companion Links**: [15s Quickstart Demos (demos/en/)](./demos/en/README.md) · [Current Pointer (CURRENT.en.md)](./CURRENT.en.md) · [Latest Release Summary (v2026.12.14)](./v2026.12.14/CHANGELOG.en.md)
 
 ---
 
@@ -77,12 +77,15 @@ flowchart LR
 - **Real Cost Ledger**: `Real Cost = Approved Shots + Rejected Retries + Audio/Lip-Sync + Editing Hours`. Separate quotes, pre-authorized holds (e.g., Runway auto-duration/edit tasks pre-hold max credits then refund difference; web-cancelled stuck jobs retain spent credits), net charges, failed tasks, and business rejects. Remember **Wan 3.0 with video input bills input seconds + output seconds** (no free quota on current pricing page).
 - **Publish Package Audit**: Verify full release package (video, title, cover, promo clips, comment pinning, re-upload checks) and platform-specific review states (e.g., YouTube Shorts Related Video linking requires Advanced Features + viewer-side click verification).
 
+- Use separate storyboard and identity inputs in Wan 3.0. For fixed-camera travel, specify timed positions and check displacement against fixed landmarks. Check panel order, borders and identity. Vendor examples do not quantify yield. [general](./v2026.12.14/dimensions/general/highlights.md)
+
 ---
 
 ## 3. Model Routing & Prompt Contract Table
 
 | Scenario / Hardest Constraint | Primary Tool / Model | Prompt & Input Contract | Known Boundaries & Pitfalls |
 | --- | --- | --- | --- |
+| Fixed-camera subject travel | Alibaba Bailian: wan2.7-image → happyhorse-1.1-i2v | Use a clean first frame with fixed landmarks and prompt timed subject positions | Check actual displacement and background stability on a short sample. [Source review](./v2026.12.14/dimensions/general/highlights.md) |
 | **Multi-Ref Asset Anchoring / Spatial Continuity / 30s Extend** | **Seedance 2.0 / 2.5** | Uses **behavioral prompts** (what the subject does, how expressions shift); start each scene with a wide establishing shot as spatial anchor, chain subsequent R2V shots; run Draft (14-day TTL) first | Copying Kling cinematic jargon degrades output; budget reference count & motion complexity; split complex actions |
 | **Two-Person Dialogue / Face Lock / Multi-Shot Storyboard** | **Kling 3.0 / Omni** | Prefer I2V; responds well to **cinematic language** (DOF, lighting, camera); split asset, shot, and audio constraints in custom multi-shot storyboards | Always specify `face + camera` on dialogue shots; verify orientation before binding faces; limit `extend` to 1× |
 | **Hero Close-Ups / Native Audio / Vertical Shorts** | **Google Veo + Flow** | Filter candidates first, then refine/upscale; validate transitions & extensions with 1-shot tests | **Route Update**: Veo 3.1 Fast, Quality, and Omni Flash 1.1 were retired on 2026-12-05; migrate to **Omni Flash 1.2** or **Veo 3.1 Lite** and reconcile billing by actual generated copies |
@@ -123,6 +126,8 @@ flowchart LR
 - **YouTube Reimagine**: Generates 8s remixes with audio from an eligible Short frame and auto-links the original—**auto-attribution is not a copyright or likeness license**.
 - **Fastest Hands-On**: 15s / 3-shot Minimal Reproducible Demo → [demos/en/D-faceless-shorts-15s.md](./demos/en/D-faceless-shorts-15s.md)
 
+- Inspect vertical reframing and transitions, preview clean single-speaker avatar performances, and approve translated audio before lip sync and final mix. Rebuild transitions if clip handles are missing. Price dubbing and lip sync separately. [types](./v2026.12.14/dimensions/types/highlights.md)
+
 ---
 
 ## 5. Core Industry Pitfalls, Cost Traps & Red Lines
@@ -140,6 +145,8 @@ flowchart LR
    - **Contract Modules**: Accept updated YPP modules by deadline.
 8. **Likeness, Voice & Full-Package Compliance Liability**: "Accidental lookalike" is not a defense—identifiability covers face, clothing, voice, setting, and audience context. Domestic enforcement covers titles, covers, ad clips, comment funnels, and renamed re-uploads. Never feed confidential or unmasked personal data into built-in platform AI tools (e.g., YouTube AI features).
 
+- Keep stage outputs and reconcile job state, returned output and billed usage before resubmitting. Measure full cost per approved second. An accepted fal in-flight cancellation can still yield output. Account for charges on successful Runway stages and reconcile TokenHub usage against its bill. [pipeline](./v2026.12.14/dimensions/pipeline/highlights.md)
+
 ---
 
 ## 6. Monetization Accounting Matrix
@@ -151,6 +158,10 @@ flowchart LR
 | **Global: TikTok (Series / One / Shop / Growth Max)** | Drama Centre / Mini Programme + Series paywall + One brand deals + Shop | Split **IAA and IAP into separate tROAS campaigns** in Growth Max; place paywalls at the strongest unresolved cliffhanger (not a fixed episode number); reconcile Product GMV Max / Maximize Net Sales against refunds and incremental lift. |
 | **Global: YouTube Shorts (YPP + Shopping)** | Shorts Creator Pool + YouTube Shopping product tagging | Track all 4 YouTube 2027 YPP thresholds separately; account YouTube Shopping as an independent revenue stream; track invalid-traffic clawbacks by billing cycle. |
 | **Global: Facebook Content Monetization** | Qualified view earnings (invite-only) | Separate total views, Qualified Views, Non-Qualified reasons, earnings rate, and net payouts against same-period production/ad costs. |
+
+- Track TikTok draft delivery, posting and public visibility separately. Check Kuaishou mini-program landing pages from the normal entry path. A draft can produce multiple posts. Stop when access is revoked or the failure is non-retryable. [platforms](./v2026.12.14/dimensions/platforms/highlights.md)
+
+- Reconcile TikTok Shop attribution by Shop ID, separate Douyin billable user-days from unique acquisition, and distinguish YouTube estimates, finalized earnings and receipts. Attribution can span products, and eligible users may be billed on multiple days. Payment holds and thresholds affect cash. [growth](./v2026.12.14/dimensions/growth/highlights.md)
 
 ---
 
@@ -166,6 +177,8 @@ flowchart LR
 - [ ] **8. Commerce & Claims Alignment**: Spoken claims, anchor titles, real SKU specs, and landing-page fold match 100%; virtual-host claims backed by evidence (plus FTC endorsement rules for US).
 - [ ] **9. Dubbing & Irreversible Previews**: Preview Instagram Reels AI translation before publishing (irreversible once turned off); audition every YouTube auto-dubbed language track before release.
 - [ ] **10. Shot Manifest & Cost Ledger**: Model IDs, Seeds, prompts, Asset IDs, and net credit/cash spend logged per episode.
+
+- Clear underlying footage rights, substantiate product depictions for UK ads, and check disclosure and authorization independently of YouTube signal detection. The UK ASA assesses the overall impression. A negative YouTube result covers supported signals only. [compliance](./v2026.12.14/dimensions/compliance/highlights.md)
 
 ---
 

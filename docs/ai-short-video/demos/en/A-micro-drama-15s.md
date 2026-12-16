@@ -4,7 +4,7 @@
 
 > **Best for**: Beginners making their first AI vertical suspense micro-drama who want to prove **"consistent face + smooth motion + cliffhanger ending"** at minimal cost.
 > - **Battle Card**: [PLAYBOOK.en.md · Card A](../../PLAYBOOK.en.md#card-a-vertical-serialized-micro-dramas-douyin--kuaishou--hongguo--tiktok--youtube)
-> - **Status**: `[Scaffold · Untested]` · **Synced-With**: 2026-12-10
+> - **Status**: `[Scaffold · Untested]` · **Synced-With**: 2026-12-14
 > - **Est. Time**: 15–25 min · **Output**: One `9:16` vertical, 15-second suspense pilot (3 × 5s shots)
 
 ---
@@ -110,8 +110,11 @@ Over-the-shoulder medium shot. The bob-haired woman in the beige trench coat tur
 
 ---
 
+- Optional Wan 3.0 storyboard route. Label the grid as shot-order guidance, supply a separate identity reference, and check order, identity and grid borders. [general](../../v2026.12.14/dimensions/general/highlights.md)
+
 ## 6. Change Log (Latest 3 Entries)
 
+- `2026-12-14` | Aligned routing and preflight with the release evidence. [Release review](../../v2026.12.14/README.md)
 - `2026-12-10` | Initialized bilingual EN 15s / 3-shot beginner micro-drama demo synced with `v2026.12.08`.
 
 ---

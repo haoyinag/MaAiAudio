@@ -4,7 +4,7 @@
 
 > **Best for**: Beginners making stylized comic thrillers, story recaps, or novel promos using the fastest **"Audio First, Matching Visuals Second"** workflow.
 > - **Battle Card**: [PLAYBOOK.en.md · Card B](../../PLAYBOOK.en.md#card-b-ai-comic-dramas--narration-dramas--interactive-dramas)
-> - **Status**: `[Scaffold · Untested]` · **Synced-With**: 2026-12-10
+> - **Status**: `[Scaffold · Untested]` · **Synced-With**: 2026-12-14
 > - **Est. Time**: 15–20 min · **Output**: One `9:16` vertical, 15-second stylized suspense narration clip
 
 ---
@@ -120,8 +120,11 @@ Slow pull-back from the glass display case, subtle golden glint pulses across th
 
 ---
 
+- Optional Wan 3.0 storyboard route. Describe shot order and action per panel, supply identity separately, and check grid borders and character drift. [general](../../v2026.12.14/dimensions/general/highlights.md)
+
 ## 6. Change Log (Latest 3 Entries)
 
+- `2026-12-14` | Aligned routing and preflight with the release evidence. [Release review](../../v2026.12.14/README.md)
 - `2026-12-10` | Initialized bilingual EN 15s / 3-shot comic narration demo synced with `v2026.12.08`.
 
 ---

@@ -2,9 +2,11 @@
 
 每日巡扫到的线索先写在本目录，**不定稿、不直接当作正式条目**。默认阅读入口是各日 `DIGEST.md`；原子稿仅溯源。
 
+实操入口 · [PLAYBOOK](../PLAYBOOK.md) · [English Playbook](../PLAYBOOK.en.md) · [最小闭环 Demo](../demos/README.md)
+
 ## 最新可读
 
-- [2026-12-10/DIGEST.md](./2026-12-10/DIGEST.md)（全局当下最佳实践汇总见 [`../PLAYBOOK.md`](../PLAYBOOK.md)）
+- [2026-12-16/DIGEST.md](./2026-12-16/DIGEST.md)
 
 ## 用法
 
@@ -14,13 +16,18 @@
 4. 与已有草稿或正式条目重复时合并出处，不另开一条。
 5. 约每 3 天发版时，只把已核验内容迁入对应 `vYYYY.MM.DD/dimensions/` 并同步滚动更新 `../PLAYBOOK.md`，在草稿中注明去向。
 
-本轮精选去向见 [v2026.12.08 六维索引](../v2026.12.08/dimensions/README.md)，各精选页回链采集原稿。
+本轮精选去向见 [v2026.12.14 六维索引](../v2026.12.14/dimensions/README.md)，各精选页回链采集原稿。
 
 不要在草稿正文中写入密钥或本机绝对路径。
 
 ## 扫描索引
 
+- [2026-12-16](./2026-12-16/README.md)（SCAN + DIGEST + 六维 12 篇普通原子稿）
+- [2026-12-15](./2026-12-15/README.md)（SCAN + DIGEST + 六维 13 篇普通原子稿）
+- [2026-12-14](./2026-12-14/README.md)（SCAN + DIGEST + 六维 9 篇普通原子稿）
+- [2026-12-11](./2026-12-11/README.md)（SCAN + DIGEST + 六维 9 篇普通原子稿）
 - [2026-12-10](./2026-12-10/README.md)（SCAN + DIGEST + 六维 6 篇普通原子稿）
+- [2026-12-09](./2026-12-09/README.md)（SCAN + DIGEST + 六维 6 篇普通原子稿）
 - [2026-12-08](./2026-12-08/README.md)（SCAN + DIGEST + 六维 6 篇普通原子稿）
 - [2026-12-07](./2026-12-07/README.md)（SCAN + DIGEST + 六维 7 篇普通原子稿）
 - [2026-12-04](./2026-12-04/README.md)（SCAN + DIGEST + 六维 7 篇普通原子稿）

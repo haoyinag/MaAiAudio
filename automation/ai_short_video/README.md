@@ -43,3 +43,37 @@ For a dependency-only check without running research:
 ```powershell
 python automation\ai_short_video\runner.py daily --dry-run
 ```
+
+## Local token budget
+
+Windows daily, release and audit explicitly use `gpt-6.3-astra` with low reasoning.
+Only local daily replaces the single prompt with two read-only Codex sessions.
+GitHub Actions uses its own API configuration and original prompts.
+
+1. The existing incremental crawler supplies candidates. Python groups canonical URLs,
+   limits summaries to 180 characters and points to prior mentions. The discovery
+   session scans six dimensions and returns IDs plus additional sources.
+2. A separate session checks originals and returns decisions, evidence locations,
+   bilingual summaries and targeted edits. Python renders the ledger, digest, atoms,
+   day and inbox indexes and CURRENT pair. Publication and seen-state updates follow
+   validation. Structural checks cannot establish the truth of source claims.
+
+Each stage has a 95,000-character prompt limit and 20-minute subprocess timeout.
+The runner checks cumulative input (including cached tokens) plus output against
+600,000 per attempt at stage completion, reserving at least 100,000 before verification.
+A running stage can overshoot. With less than 100,000 left after discovery, a
+Windows dialog requests permission for verification. At or above budget, or after
+a reserve override, a separate dialog requests publication to origin/master.
+Only Yes authorizes the displayed step. No, unavailable desktop or 10 minutes
+without confirmation pause the local daily job. No model runs while waiting.
+
+Resume the same Shanghai day with `python runner.py daily --resume` from this
+directory. Local checkpoints in `.automation/ai-short-video/pending-YYYY-MM-DD.json`
+hold candidates and completed results. Keep them private. Scheduled retries skip
+pending days. A changed master revision prevents replay. Successful completion
+clears the checkpoint. A resumed publication consumes no model tokens. Independent
+cloud catch-up is unaffected and may still publish. Inspect usage in
+`.automation/ai-short-video/logs/daily-*.log`. No automatic model fallback. An existing day folder
+blocks replacement even with `--force`. Inspect incomplete folders manually.
+
+Offline checks from this directory: `python -m unittest test_daily test_runner test_collector test_ci_runner`.

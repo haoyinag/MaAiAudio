@@ -12,6 +12,7 @@ from datetime import datetime, timedelta, timezone
 from pathlib import Path
 
 import collector
+import daily
 
 ROOT = Path(__file__).resolve().parents[2]
 AUTOMATION_DIR = ROOT / ".automation" / "ai-short-video"
@@ -203,18 +204,25 @@ def copy_daily_candidates(worktree: Path, state: dict) -> None:
     target.parent.mkdir(parents=True, exist_ok=True)
     shutil.copy2(collector.CANDIDATES_FILE, target)
 
-def run_codex(mode: str, worktree: Path) -> None:
-    prompt = (PROMPTS_DIR / f"{mode}.md").read_text(encoding="utf-8")
+def run_codex(mode: str, worktree: Path, date_text: str) -> None:
     log_dir = AUTOMATION_DIR / "logs"
     log_dir.mkdir(parents=True, exist_ok=True)
     log_path = log_dir / f"{mode}-{datetime.now().strftime('%Y%m%d-%H%M%S')}.log"
+    if mode == "daily":
+        try:
+            daily.run(executable("codex.cmd"), worktree, date_text, log_path,
+                      checkpoint=AUTOMATION_DIR / f"pending-{date_text}.json",
+                      revision=git_output(["rev-parse", "HEAD"], cwd=worktree))
+        except (ValueError, KeyError, TypeError, OSError, subprocess.SubprocessError) as exc:
+            raise CommandError(f"Daily validation or execution failed: {exc}. See {log_path}") from exc
+        return
+    prompt = (PROMPTS_DIR / f"{mode}.md").read_text(encoding="utf-8")
     try:
         result = subprocess.run(
             [
                 executable("codex.cmd"),
                 "exec",
-                "-c",
-                "mcp_servers={}",
+                *daily.MODEL,
                 "--sandbox",
                 "workspace-write",
                 "--cd",
@@ -295,7 +303,10 @@ def main(argv: list[str] | None = None) -> int:
     parser.add_argument("mode", choices=("daily", "release", "audit"))
     parser.add_argument("--dry-run", action="store_true")
     parser.add_argument("--force", action="store_true")
+    parser.add_argument("--resume", action="store_true", help="Reopen today's paused daily approval")
     args = parser.parse_args(argv)
+    if args.resume and args.mode != "daily":
+        parser.error("--resume applies only to daily")
     now = datetime.now(timezone(timedelta(hours=8), name="Asia/Shanghai"))
     date_text = now.strftime("%Y-%m-%d")
     if args.dry_run:
@@ -304,6 +315,13 @@ def main(argv: list[str] | None = None) -> int:
         print(f"mode={args.mode} date={date_text} root={ROOT}")
         return 0
     with exclusive_lock(LOCK_FILE):
+        pending = AUTOMATION_DIR / f"pending-{date_text}.json"
+        if args.mode == "daily":
+            if args.resume and not pending.exists():
+                raise CommandError("No pending daily approval for today")
+            if pending.exists() and not args.resume:
+                print("Daily paused. Run python runner.py daily --resume to reopen approval.")
+                return 0
         state = load_run_state()
         worktree: Path | None = None
         branch: str | None = None
@@ -314,14 +332,24 @@ def main(argv: list[str] | None = None) -> int:
                 return 0
             stage_policy(worktree)
             if args.mode == "daily":
-                copy_daily_candidates(worktree, state)
-            run_codex(args.mode, worktree)
+                candidates = worktree / ".automation" / "ai-short-video" / "candidates.json"
+                if args.resume:
+                    saved = json.loads(pending.read_bytes())
+                    candidates.write_text(json.dumps(saved["data"]), encoding="utf8")
+                else:
+                    copy_daily_candidates(worktree, state)
+            run_codex(args.mode, worktree, date_text)
             commit_sha = publish(args.mode, date_text, branch, worktree)
             if args.mode == "daily":
-                collector.mark_candidates_seen(collector.STATE_DB, collector.CANDIDATES_FILE)
+                collector.mark_candidates_seen(collector.STATE_DB, candidates)
             state[args.mode] = {"completed_at": now.isoformat(), "branch": "master", "commit": commit_sha}
             save_run_state(state)
+            if args.mode == "daily":
+                pending.unlink(missing_ok=True)
             print(f"Pushed to master: {commit_sha}" if commit_sha else "No verified changes; nothing pushed.")
+        except daily.Paused as exc:
+            print(exc)
+            return 0
         finally:
             if worktree and worktree.exists():
                 try:

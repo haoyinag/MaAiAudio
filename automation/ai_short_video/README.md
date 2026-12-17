@@ -46,34 +46,33 @@ python automation\ai_short_video\runner.py daily --dry-run
 
 ## Local token budget
 
-Windows daily, release and audit explicitly use `gpt-6.3-astra` with low reasoning.
-Only local daily replaces the single prompt with two read-only Codex sessions.
-GitHub Actions uses its own API configuration and original prompts.
+Windows daily, release and audit use `gpt-6.3-astra` with low reasoning. All model
+sessions are read-only. Python validates and writes the output before the existing
+Git publication step. GitHub Actions remains independent and can still publish.
 
-1. The existing incremental crawler supplies candidates. Python groups canonical URLs,
-   limits summaries to 180 characters and points to prior mentions. The discovery
-   session scans six dimensions and returns IDs plus additional sources.
-2. A separate session checks originals and returns decisions, evidence locations,
-   bilingual summaries and targeted edits. Python renders the ledger, digest, atoms,
-   day and inbox indexes and CURRENT pair. Publication and seen-state updates follow
-   validation. Structural checks cannot establish the truth of source claims.
+- Daily groups candidate URLs and trims excerpts to 180 characters. Above 24 leads,
+  it verifies two groups of three dimensions and synchronizes navigation separately.
+- Release reviews new inbox atoms in batches of 24 and generates the six indexes and
+  bilingual changelogs locally. Check the last referenced inbox date when backfilling
+  older material. Earlier dates are excluded from the incremental scan.
+- Audit scans local Markdown links and sync dates, passing up to 80 broken links
+  and 24 recent excerpts to the model for targeted review.
 
-Each stage has a 95,000-character prompt limit and 20-minute subprocess timeout.
-The runner checks cumulative input (including cached tokens) plus output against
-600,000 per attempt at stage completion, reserving at least 100,000 before verification.
-A running stage can overshoot. With less than 100,000 left after discovery, a
-Windows dialog requests permission for verification. At or above budget, or after
-a reserve override, a separate dialog requests publication to origin/master.
-Only Yes authorizes the displayed step. No, unavailable desktop or 10 minutes
-without confirmation pause the local daily job. No model runs while waiting.
+The three local jobs share 600,000 input (including cached) plus output tokens per
+Shanghai calendar day, starting with runs under this code. This is independent of
+the subscription quota. A stage can overshoot. The 95,000-character prompt cap and
+20-minute timeout apply per stage. Below 100,000 remaining, each new stage requires
+Windows confirmation. At budget or after an override, publication requires separate
+approval. Only Yes approves. Waiting, declining and replaying completed stages use
+no model tokens. A dialog times out after 10 minutes.
 
-Resume the same Shanghai day with `python runner.py daily --resume` from this
-directory. Local checkpoints in `.automation/ai-short-video/pending-YYYY-MM-DD.json`
-hold candidates and completed results. Keep them private. Scheduled retries skip
-pending days. A changed master revision prevents replay. Successful completion
-clears the checkpoint. A resumed publication consumes no model tokens. Independent
-cloud catch-up is unaffected and may still publish. Inspect usage in
-`.automation/ai-short-video/logs/daily-*.log`. No automatic model fallback. An existing day folder
-blocks replacement even with `--force`. Inspect incomplete folders manually.
+Private local files under `.automation/ai-short-video/` include `usage-YYYY-MM-DD.json`
+and `pending-[mode-]YYYY-MM-DD.json` (daily omits the mode). Each completed stage
+is saved before parsing its answer. Invalid output cannot publish. Inspect logs
+and resolve the validation error before resuming. Interrupted calls without usage
+cannot be counted and need explicit approval to retry. Automatic runs skip pending
+jobs. A changed baseline blocks replay. Success removes the pending file.
 
-Offline checks from this directory: `python -m unittest test_daily test_runner test_collector test_ci_runner`.
+Resume the same Shanghai day from this directory using `python runner.py daily --resume`,
+`python runner.py release --resume` or `python runner.py audit --resume`.
+Run offline checks with `python -m unittest test_daily test_runner test_collector test_ci_runner test_workflow`.

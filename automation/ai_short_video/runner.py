@@ -13,6 +13,7 @@ from pathlib import Path
 
 import collector
 import daily
+import periodic
 
 ROOT = Path(__file__).resolve().parents[2]
 AUTOMATION_DIR = ROOT / ".automation" / "ai-short-video"
@@ -22,16 +23,10 @@ LOCK_FILE = AUTOMATION_DIR / "runner.lock"
 PROMPTS_DIR = Path(__file__).with_name("prompts")
 ALLOWED_MODIFIED_ROOT = "docs/ai-short-video/"
 COMMAND_TIMEOUT_SECONDS = 15 * 60
-CODEX_TIMEOUT_SECONDS = 3 * 60 * 60
 
 class CommandError(RuntimeError):
     pass
 
-
-def decoded_output(value: str | bytes | None) -> str:
-    if isinstance(value, bytes):
-        return value.decode("utf-8", errors="replace")
-    return value or ""
 
 def executable(name: str) -> str:
     found = shutil.which(name)
@@ -204,50 +199,18 @@ def copy_daily_candidates(worktree: Path, state: dict) -> None:
     target.parent.mkdir(parents=True, exist_ok=True)
     shutil.copy2(collector.CANDIDATES_FILE, target)
 
-def run_codex(mode: str, worktree: Path, date_text: str) -> None:
-    log_dir = AUTOMATION_DIR / "logs"
-    log_dir.mkdir(parents=True, exist_ok=True)
-    log_path = log_dir / f"{mode}-{datetime.now().strftime('%Y%m%d-%H%M%S')}.log"
+def run_codex(mode, worktree, date_text, pending):
+    logs = AUTOMATION_DIR/"logs"
+    logs.mkdir(parents=True, exist_ok=True)
+    log = logs/f"{mode}-{datetime.now():%Y%m%d-%H%M%S-%f}.log"
+    revision = git_output(["rev-parse", "HEAD"], cwd=worktree)
+    exe = executable("codex.cmd")
     if mode == "daily":
-        try:
-            daily.run(executable("codex.cmd"), worktree, date_text, log_path,
-                      checkpoint=AUTOMATION_DIR / f"pending-{date_text}.json",
-                      revision=git_output(["rev-parse", "HEAD"], cwd=worktree))
-        except (ValueError, KeyError, TypeError, OSError, subprocess.SubprocessError) as exc:
-            raise CommandError(f"Daily validation or execution failed: {exc}. See {log_path}") from exc
-        return
-    prompt = (PROMPTS_DIR / f"{mode}.md").read_text(encoding="utf-8")
-    try:
-        result = subprocess.run(
-            [
-                executable("codex.cmd"),
-                "exec",
-                *daily.MODEL,
-                "--sandbox",
-                "workspace-write",
-                "--cd",
-                str(worktree),
-                "-",
-            ],
-            input=prompt,
-            text=True,
-            encoding="utf-8",
-            errors="replace",
-            capture_output=True,
-            timeout=CODEX_TIMEOUT_SECONDS,
-        )
-    except subprocess.TimeoutExpired as exc:
-        log_path.write_text(
-            decoded_output(exc.stdout)
-            + "\n--- STDERR ---\n"
-            + decoded_output(exc.stderr)
-            + f"\nTimed out after {CODEX_TIMEOUT_SECONDS}s.\n",
-            encoding="utf-8",
-        )
-        raise CommandError(f"Codex timed out after {CODEX_TIMEOUT_SECONDS}s; see {log_path}") from exc
-    log_path.write_text((result.stdout or "") + "\n--- STDERR ---\n" + (result.stderr or ""), encoding="utf-8")
-    if result.returncode:
-        raise CommandError(f"Codex failed with exit code {result.returncode}; see automation log")
+        daily.run(exe, worktree, date_text, log, checkpoint=pending, revision=revision)
+    else:
+        session = daily.Session(exe, worktree, log, pending, revision, date_text, mode)
+        periodic.run(session, (PROMPTS_DIR/f"{mode}.md").read_text(encoding="utf8"))
+
 
 def changed_paths(worktree: Path) -> list[str]:
     paths = []
@@ -303,10 +266,8 @@ def main(argv: list[str] | None = None) -> int:
     parser.add_argument("mode", choices=("daily", "release", "audit"))
     parser.add_argument("--dry-run", action="store_true")
     parser.add_argument("--force", action="store_true")
-    parser.add_argument("--resume", action="store_true", help="Reopen today's paused daily approval")
+    parser.add_argument("--resume", action="store_true", help="Reopen today's paused task")
     args = parser.parse_args(argv)
-    if args.resume and args.mode != "daily":
-        parser.error("--resume applies only to daily")
     now = datetime.now(timezone(timedelta(hours=8), name="Asia/Shanghai"))
     date_text = now.strftime("%Y-%m-%d")
     if args.dry_run:
@@ -315,13 +276,13 @@ def main(argv: list[str] | None = None) -> int:
         print(f"mode={args.mode} date={date_text} root={ROOT}")
         return 0
     with exclusive_lock(LOCK_FILE):
-        pending = AUTOMATION_DIR / f"pending-{date_text}.json"
-        if args.mode == "daily":
-            if args.resume and not pending.exists():
-                raise CommandError("No pending daily approval for today")
-            if pending.exists() and not args.resume:
-                print("Daily paused. Run python runner.py daily --resume to reopen approval.")
-                return 0
+        prefix = "pending" if args.mode == "daily" else f"pending-{args.mode}"
+        pending = AUTOMATION_DIR/f"{prefix}-{date_text}.json"
+        if args.resume and not pending.exists():
+            raise CommandError("No pending approval for today")
+        if pending.exists() and not args.resume:
+            print(f"Paused. Run python runner.py {args.mode} --resume")
+            return 0
         state = load_run_state()
         worktree: Path | None = None
         branch: str | None = None
@@ -338,18 +299,20 @@ def main(argv: list[str] | None = None) -> int:
                     candidates.write_text(json.dumps(saved["data"]), encoding="utf8")
                 else:
                     copy_daily_candidates(worktree, state)
-            run_codex(args.mode, worktree, date_text)
+            run_codex(args.mode, worktree, date_text, pending)
             commit_sha = publish(args.mode, date_text, branch, worktree)
             if args.mode == "daily":
                 collector.mark_candidates_seen(collector.STATE_DB, candidates)
             state[args.mode] = {"completed_at": now.isoformat(), "branch": "master", "commit": commit_sha}
             save_run_state(state)
-            if args.mode == "daily":
-                pending.unlink(missing_ok=True)
+            pending.unlink(missing_ok=True)
             print(f"Pushed to master: {commit_sha}" if commit_sha else "No verified changes; nothing pushed.")
         except daily.Paused as exc:
             print(exc)
             return 0
+        except Exception as exc:
+            daily.notify_error(args.mode, date_text, exc)
+            raise CommandError(f"{args.mode} failed: {exc}") from exc
         finally:
             if worktree and worktree.exists():
                 try:

@@ -55,27 +55,89 @@ class Paused(RuntimeError):
     pass
 
 
-def confirm(day, spent, action):
+def confirm(day, spent, action, mode="daily"):
     """Native Windows yes/no dialog. Only an explicit IDYES authorizes action."""
-    message = (f"{day} 日报已使用 {spent:,} Token，预算 {LIMIT:,}。\n\n{action}\n\n"
+    message = (f"{day} {mode} 自动任务合计已使用 {spent:,} Token，预算 {LIMIT:,}。\n\n{action}\n\n"
                "选择否、关闭或等待 10 分钟将暂停并保存进度。\n"
-               "当天可运行 python runner.py daily --resume 重新审批。")
+               f"当天可运行 python runner.py {mode} --resume 重新审批。禁止重复启动。")
     try:
         popup = ctypes.windll.user32.MessageBoxTimeoutW
         popup.argtypes = [ctypes.c_void_p, ctypes.c_wchar_p, ctypes.c_wchar_p,
                           ctypes.c_uint, ctypes.c_ushort, ctypes.c_uint]
         # YESNO, warning, default No, topmost. Timeout and errors never approve.
-        return popup(None, message, "MaAiAudio · 日报预算审批", 0x40134, 0, 600000) == 6
+        return popup(None, message, "MaAiAudio · 自动任务预算审批", 0x40134, 0, 600000) == 6
     except (AttributeError, OSError):
         return False
 
 
-def approve(path, state, action):
+def store(path, state):
     temp = path.with_suffix(".tmp")
     temp.write_text(json.dumps(state, ensure_ascii=False), encoding="utf8")
     temp.replace(path)
-    if not confirm(state["day"], LIMIT-state["remaining"], action):
-        raise Paused(f"Daily paused. Resume today with python runner.py daily --resume ({path})")
+
+
+def notify_error(mode, day, error):
+    try:
+        ctypes.windll.user32.MessageBoxTimeoutW(
+            None, f"{day} {mode} 未完成，未自动重试。\n{str(error)[:240]}\n"
+            f"检查本地日志和进度后可运行 python runner.py {mode} --resume。",
+            "MaAiAudio · 任务异常", 0x40010, 0, 60000)
+    except (AttributeError, OSError):
+        pass
+
+
+class Session:
+    """The runner lock serializes updates to the Shanghai-day usage ledger."""
+    def __init__(self, exe, work, log, path, revision, day, mode, data=None):
+        self.exe, self.work, self.log, self.path = exe, work, log, path
+        self.mode, self.day = mode, day
+        self.ledger = path.parent/f"usage-{day}.json"
+        self.usage = json.loads(self.ledger.read_bytes()) if self.ledger.exists() else {}
+        self.state = dict(day=day, mode=mode, revision=revision, data=data, stages={})
+        if path.exists():
+            saved = json.loads(path.read_bytes())
+            require(all(saved.get(k) == self.state[k] for k in ("day","mode","revision","data")),
+                    "Stale approval checkpoint")
+            self.state = saved
+            for entry in saved["stages"].values():
+                self.usage[entry["id"]] = entry["cost"]
+            store(self.ledger, self.usage)
+        else:
+            store(path, self.state)
+
+    @property
+    def remaining(self):
+        return LIMIT - sum(self.usage.values())
+
+    def approve(self, action):
+        if not confirm(self.day, LIMIT-self.remaining, action, self.mode):
+            raise Paused(f"Paused. Run python runner.py {self.mode} --resume")
+
+    def ask(self, key, prompt, reserve=100_000):
+        stages = self.state["stages"]
+        if key not in stages:
+            if self.remaining < reserve or self.state.get("interrupted"):
+                self.state["approval"] = True
+                store(self.path, self.state)
+                self.approve(f"下一阶段 {key}，预留 {reserve:,} Token。继续调用模型吗？"
+                             "可能超出预算，发布前将再次询问。")
+            self.state["interrupted"] = key
+            store(self.path, self.state)
+            before = self.remaining
+            answer, after = invoke(self.exe, self.work, prompt,
+                                   self.log.with_suffix(f".{key}.log"), before)
+            entry = dict(id=f"{self.mode}/{key}/{self.log.stem}", cost=before-after, raw=answer)
+            stages[key] = entry
+            self.state.pop("interrupted")
+            store(self.path, self.state)
+            self.usage[entry["id"]] = entry["cost"]
+            store(self.ledger, self.usage)
+        raw = stages[key]["raw"]
+        return json.loads(raw) if isinstance(raw,str) else raw
+
+    def publish(self, summary):
+        if self.remaining <= 0 or self.state.get("approval"):
+            self.approve(f"{summary}\n是否提交并推送到 origin/master？发布不再调用模型。")
 
 
 def invoke(exe, work, prompt, log, remaining):
@@ -89,7 +151,9 @@ def invoke(exe, work, prompt, log, remaining):
     usage = [e["usage"] for e in events if e["type"] == "turn.completed"]
     messages = [e["item"]["text"] for e in events if e["type"] == "item.completed"
                 and e["item"]["type"] == "agent_message"]
-    require(len(usage) == 1 and messages, "Missing usage or final answer")
+    if len(usage) != 1 or not messages:
+        store(log.with_suffix(".incomplete.json"), dict(usage=usage, messages=messages))
+        raise ValueError("Missing usage or final answer")
     total = usage[0]["input_tokens"] + usage[0]["output_tokens"]
     with log.open("a", encoding="utf8") as out:
         print(json.dumps(dict(usage=usage[0], remaining=remaining-total)), file=out)
@@ -97,7 +161,7 @@ def invoke(exe, work, prompt, log, remaining):
     answer = messages[-1].strip()
     if answer.startswith("```json") and answer.endswith("```"):
         answer = answer[7:-3]
-    return json.loads(answer), remaining - total
+    return answer, remaining - total
 
 
 def check_scan(scan, packet):
@@ -197,27 +261,38 @@ def navigation(docs, day, report, files):
     files[name] = text.replace("## 扫描索引\n", f"## 扫描索引\n\n- [{day}](./{day}/README.md)\n")
 
 
-def edits(docs, day, report, files):
+def edits(docs, day, report, files, mode="daily"):
     demos = set()
     for edit in report["edits"]:
         name = edit["path"]
-        require(name in ("README.md","README.en.md","WIKI.md") or
+        require((mode != "daily" and name in ("CURRENT.md","CURRENT.en.md","PLAYBOOK.md","PLAYBOOK.en.md","inbox/README.md")) or name in ("README.md","README.en.md","WIKI.md") or
                 re.fullmatch(r"demos/(en/)?[A-Za-z0-9_-]+\.md", name), "Illegal edit")
         path = docs/name
         require(path.resolve() == path.absolute(), "Indirect path")
-        old, new = string(edit["old"]), string(edit["new"])
+        old, new = string(edit["old"]), edit["new"]
         text = files.get(name, path.read_text(encoding="utf8"))
         require(text.count(old)==1, "Ambiguous edit")
-        if name.startswith("demos/"):
-            demos.add(name)
+        if new == "":
+            prefix, _, suffix = text.partition(old)
+            heading = re.findall(r"(?m)^## .*", prefix)
+            require(name.startswith("demos/") and heading and
+                    re.search("变更记录|Change Log", heading[-1]) and
+                    prefix.endswith("\n") and suffix.startswith("\n") and
+                    day not in old and re.fullmatch(r"- .?\d{4}-\d\d-\d\d[^\n]*", old) and day in text,
+                    "Only an old demo log entry may be removed")
+        else:
+            new = string(new)
+        if name.startswith(("demos/","PLAYBOOK")):
+            if name.startswith("demos/"):
+                demos.add(name)
             pattern = r"(?m)^#+ [^\n]*(?:实测|Field-Tested|Field Tested)[\s\S]*?(?=^#+ |\Z)|^[^\n]*?\[(?:亲测跑通|Verified)\][^\n]*$"
             require(not re.search(r"实测|Field-Tested|亲测跑通|Verified", old+new)
                     and re.findall(pattern,text)==re.findall(pattern,text.replace(old,new)), "Protected content")
         files[name] = text.replace(old,new)
-    require(not demos or any(b["atoms"] for b in report["results"].values()), "Demo without evidence")
+    require(mode != "daily" or not demos or any(b["atoms"] for b in report["results"].values()), "Demo without evidence")
     for name in demos:
         other = name.replace("demos/en/", "demos/") if "/en/" in name else "demos/en/"+Path(name).name
-        require(other in demos and day in files[name], "Missing dated bilingual demo edit")
+        require(other in demos and (mode == "audit" or day in files[name]), "Missing dated bilingual demo edit")
 
 
 def run(exe, work, day, log, *, checkpoint=None, revision=None):
@@ -239,15 +314,8 @@ prioritize consecutive gaps. Return object keyed by all six dimensions, each val
 {domestic:searches attempted string,overseas:searches attempted string,gaps:actions and gaps string,
 ids:[integer candidate IDs],extra:[{title,url,region:domestic or overseas}]}.
 Include every candidate ID, deduplicate extras. No invented leads. Dimensions: """ + ", ".join(DIMS)
-    if pending.exists():
-        state = json.loads(pending.read_bytes())
-        require(state["day"] == day and state["revision"] == revision and state["data"] == data,
-                "Stale approval checkpoint")
-        scan, remaining = state["scan"], state["remaining"]
-    else:
-        scan, remaining = invoke(exe, work, discover+json.dumps(packet,ensure_ascii=False),
-                                 log.with_suffix(".discovery.log"), LIMIT)
-        state = dict(day=day, revision=revision, data=data, scan=scan, remaining=remaining)
+    session = Session(exe, work, log, pending, revision, day, "daily", data)
+    scan = session.ask("discovery", discover+json.dumps(packet,ensure_ascii=False))
     check_scan(scan, packet)
     groups = bundle(scan, packet)
     verify = common + """
@@ -266,31 +334,47 @@ for volatile facts, keep unsupported claims pending. Do not paste raw pages into
 Only exact unique local edits relative to docs/ai-short-video for affected bilingual demo pairs
 (include dated change logs, latest 3, preserve personal tests), stale README.md/README.en.md/WIKI.md.
 No other edits. Atom keys: """ + ", ".join(FIELDS)
-    needs_approval = remaining < 100_000
-    if "report" in state:
-        report = state["report"]
-        needs_approval = True
+    if sum(map(len,groups.values())) <= 24:
+        report = session.ask("verify", verify+json.dumps(groups,ensure_ascii=False))
     else:
-        if needs_approval:
-            approve(pending, state, "核验预留不足 100,000 Token。继续调用模型核验吗？"
-                    "可能超出预算，发布前将再次询问。")
-        report, remaining = invoke(exe, work, verify+json.dumps(groups,ensure_ascii=False), log, remaining)
-        state.update(report=report, remaining=remaining)
+        results = {}
+        for i in (0, 3):
+            subset = {k:groups[k] for k in DIMS[i:i+3]}
+            task = verify.split("Only exact unique")[0].replace(
+                "Inspect affected demos and stale navigation only.", "Defer navigation and demos.").replace(
+                "Use all six dimension keys.",
+                "Only the three supplied keys. No edits or demo review in this pass.")
+            part = session.ask(f"verify-{i//3+1}", task+" Return edits: []. Atom keys: "
+                               +", ".join(FIELDS)+json.dumps(subset,ensure_ascii=False))
+            require(set(part["results"]) == set(subset), "Incomplete verification batch")
+            results.update(part["results"])
+        render(day, scan, groups, dict(results=results,zh="preview"))
+        brief = {k:[v["conclusion"],v["atoms"]] for k,v in results.items()}
+        report = session.ask("sync", common + """
+Use these verified findings only. Return {zh:Chinese summary,en:English equivalent,
+edits:[{path,old,new}]}. Review affected bilingual Demo pairs, update dated change logs
+(latest 3 only) and stale README.md, README.en.md, WIKI.md. Paths relative to docs/ai-short-video.
+Use exact unique replacements, empty new only for an expired dated demo log line.
+""" + json.dumps(brief,ensure_ascii=False))
+        report["results"] = results
     require(set(report["results"]) == set(DIMS) and isinstance(report["edits"], list),
             "Invalid verification response")
     files = render(day, scan, groups, report)
     navigation(docs, day, report, files)
     edits(docs, day, report, files)
+    count = sum(len(b["atoms"]) for b in report["results"].values())
+    write_files(session, docs, files, f"共 {count} 篇原子稿，涉及 {len(files)} 个文件。\n{string(report['zh'])[:240]}")
+
+
+def write_files(session, docs, files, summary):
+    require(docs.resolve() == docs.absolute(), "Indirect docs root")
     for name, content in files.items():
         require(not re.search(r"(?i)<(?:script|iframe)\b|\]\(\s*(?:javascript|file|data):|[A-Za-z]:\\Users\\", content),
                 "Unsafe Markdown")
         path = docs/name
         require(path.resolve()==path.absolute() and path.resolve().is_relative_to(docs.resolve()),
                 "Indirect output")
-    if needs_approval or remaining <= 0:
-        count = sum(len(b["atoms"]) for b in report["results"].values())
-        approve(pending, state, f"已通过本地校验，共 {count} 篇原子稿，涉及 {len(files)} 个文件。"
-                f"\n{string(report['zh'])[:240]}\n\n是否提交并推送到 origin/master？发布不再调用模型。")
+    session.publish(summary)
     for name, text in files.items():
         path = docs/name
         path.parent.mkdir(parents=True, exist_ok=True)

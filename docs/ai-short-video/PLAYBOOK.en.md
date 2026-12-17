@@ -2,11 +2,11 @@
 
 # AI Short-Video & Micro-Drama Living Playbook
 
-> Synced-With: 2026-12-14 | Authoritative Chinese source: [PLAYBOOK.md](./PLAYBOOK.md)
+> Synced-With: 2026-12-17 | Authoritative Chinese source: [PLAYBOOK.md](./PLAYBOOK.md)
 >
 > **Purpose**: The single up-to-date operational truth for producing and monetizing AI short videos and micro-dramas across **domestic (60%) and overseas (40%)** platforms. Updated on every formal release while retiring obsolete methods.
-> - **Data Baseline**: `v2026.09.13` + `v2026.11.14` + `v2026.11.20` + `v2026.11.26` + `v2026.12.02` + `v2026.12.08` + `v2026.12.14`
-> - **Companion Links**: [15s Quickstart Demos (demos/en/)](./demos/en/README.md) · [Current Pointer (CURRENT.en.md)](./CURRENT.en.md) · [Latest Release Summary (v2026.12.14)](./v2026.12.14/CHANGELOG.en.md)
+> - **Data Baseline**: `v2026.09.13` + `v2026.11.14` + `v2026.11.20` + `v2026.11.26` + `v2026.12.02` + `v2026.12.08` + `v2026.12.14` + `v2026.12.17`
+> - **Companion Links**: [15s Quickstart Demos (demos/en/)](./demos/en/README.md) · [Current Pointer (CURRENT.en.md)](./CURRENT.en.md) · [Latest Release Summary (v2026.12.17)](./v2026.12.17/CHANGELOG.en.md)
 
 ---
 
@@ -24,6 +24,8 @@
 ---
 
 ## 2. End-to-End 7-Step Production SOP
+
+Before recording, mark required disclosures in the script. Test the hardest move, approve a short edit, then budget variants. Preview the actual post, verify its destination and reconcile cash before scaling. [Decision points](./v2026.12.17/CHANGELOG.en.md)
 
 ```mermaid
 flowchart LR
@@ -86,6 +88,8 @@ flowchart LR
 | Scenario / Hardest Constraint | Primary Tool / Model | Prompt & Input Contract | Known Boundaries & Pitfalls |
 | --- | --- | --- | --- |
 | Fixed-camera subject travel | Alibaba Bailian: wan2.7-image → happyhorse-1.1-i2v | Use a clean first frame with fixed landmarks and prompt timed subject positions | Check actual displacement and background stability on a short sample. [Source review](./v2026.12.14/dimensions/general/highlights.md) |
+| Ordered moves | Jimeng 3.0 series I2V | Describe action and camera in order, with a visible endpoint for each | Split missed moves. Compare retimed edges to sampled frames. [Shot checks](./v2026.12.17/dimensions/general/highlights.md) |
+| Performance capture | Runway Act-Two | Drive a character image with Gestures, hands visible from the start | Images add scene motion. Video preserves camera motion but disables gesture transfer. [Inputs](./v2026.12.17/dimensions/types/highlights.md) |
 | **Multi-Ref Asset Anchoring / Spatial Continuity / 30s Extend** | **Seedance 2.0 / 2.5** | Uses **behavioral prompts** (what the subject does, how expressions shift); start each scene with a wide establishing shot as spatial anchor, chain subsequent R2V shots; run Draft (14-day TTL) first | Copying Kling cinematic jargon degrades output; budget reference count & motion complexity; split complex actions |
 | **Two-Person Dialogue / Face Lock / Multi-Shot Storyboard** | **Kling 3.0 / Omni** | Prefer I2V; responds well to **cinematic language** (DOF, lighting, camera); split asset, shot, and audio constraints in custom multi-shot storyboards | Always specify `face + camera` on dialogue shots; verify orientation before binding faces; limit `extend` to 1× |
 | **Hero Close-Ups / Native Audio / Vertical Shorts** | **Google Veo + Flow** | Filter candidates first, then refine/upscale; validate transitions & extensions with 1-shot tests | **Route Update**: Veo 3.1 Fast, Quality, and Omni Flash 1.1 were retired on 2026-12-05; migrate to **Omni Flash 1.2** or **Veo 3.1 Lite** and reconcile billing by actual generated copies |
@@ -132,6 +136,8 @@ flowchart LR
 
 ## 5. Core Industry Pitfalls, Cost Traps & Red Lines
 
+PixVerse V7 API: add output seconds to the combined reference video duration rounded up once. Reconcile against the ledger. IMS: budget at least one minute per successful edit, and meter extraction separately. Check subtitle roi before retrying even an empty paid run. [Billing](./v2026.12.17/dimensions/pipeline/highlights.md)
+
 1. **Blind Regeneration Burning Credits**: Measure real reject rate and cost per usable second from pilots; pass the 4 pre-render gates (character/storyboard/voice/budget), use Drafts for pacing, upgrade only 5–8 hero shots, and trim/mask local flaws instead of full re-rolls.
 2. **Feeding Grids or Cluttered Posters to I2V**: Grids cause blocking drift; text/sticker/motion-blur posters fight target motion. Use multi-keyframes and clean single-subject stills.
 3. **Model Deprecations Breaking Pipelines**: Sora discontinued; Veo 3.1 Fast/Quality & Omni Flash 1.1 retired; Wan 2.6→2.7 contract changed; Wan 3.0 blank audio self-fills. Maintain a model lifecycle ledger and never hardcode preview IDs.
@@ -151,6 +157,8 @@ flowchart LR
 
 ## 6. Monetization Accounting Matrix
 
+[Bilibili](./v2026.12.17/dimensions/growth/highlights.md): separate B Coins, shells and received withdrawals. Compare cash with total spend. [Douyin mini-app](./v2026.12.17/dimensions/platforms/highlights.md): check service copy, destination, posting result and videoId separately. A complete callback alone proves neither success nor sales.
+
 | Market / Channel | Core Revenue Paths | Accounting & Scaling Rules |
 | --- | --- | --- |
 | **China: Douyin + Hongguo + Mini-Program** | Douyin feed/mini-program + Hongguo long-tail share + promo tasks | Align video promise, anchor title, and landing-page fold; split creator task fees from recharge growth; reconcile refunds, chargebacks, media cost, and actual cash settlements by batch. |
@@ -166,6 +174,8 @@ flowchart LR
 ---
 
 ## 7. Final 10-Point Pre-Publish Checklist
+
+[Commercial checks](./v2026.12.17/dimensions/compliance/highlights.md): prominently display “广告” for commissioned review ads with a purchase link in mainland China. For U.S. endorsements requiring disclosure, match the endorsement medium: spoken, visual or both. Check the export, not just the description.
 
 - [ ] **1. Likeness & Voice Rights**: Original non-generic faces, zero celebrity/lookalike overlap; signed/archived rights metadata for all voices, images, and references.
 - [ ] **2. Music & >60s Shorts Clearance**: Zero Content ID claims on >60s Shorts; music-free clean master archived.

@@ -9,7 +9,7 @@ Wiki 首页（`Home`）默认应链到 **PLAYBOOK + CURRENT + 最新 CHANGELOG +
 - 当下最佳实践手册（滚动整合）：`docs/ai-short-video/PLAYBOOK.md`
 - 最小真实闭环 Demo：`docs/ai-short-video/demos/README.md`
 - 当前阅读指针：`docs/ai-short-video/CURRENT.md`
-- 最新正式版本候选：`docs/ai-short-video/v2026.12.14/CHANGELOG.md`
+- 最新正式版本候选：`docs/ai-short-video/v2026.12.17/CHANGELOG.md`
 - 最近已发布正式版摘要（稳定快照）：`docs/ai-short-video/v2026.11.20/CHANGELOG.md`（上一版：`docs/ai-short-video/v2026.11.14/CHANGELOG.md`；基线大版：`docs/ai-short-video/v2026.09.13/CHANGELOG.md`）
 - 最新日摘要（每日最新可读）：`docs/ai-short-video/inbox/2026-12-16/DIGEST.md`
 - 知识库总述：`docs/ai-short-video/README.md`
@@ -28,7 +28,7 @@ Wiki 首页（`Home`）默认应链到 **PLAYBOOK + CURRENT + 最新 CHANGELOG +
 - [当下全局最佳实践手册（滚动整合）· PLAYBOOK](../blob/master/docs/ai-short-video/PLAYBOOK.md) · [English](../blob/master/docs/ai-short-video/PLAYBOOK.en.md)
 - [最小真实闭环 Demo（15 秒上手脚手架）· demos](../blob/master/docs/ai-short-video/demos/README.md) · [English](../blob/master/docs/ai-short-video/demos/en/README.md)
 - [当前阅读指针](../blob/master/docs/ai-short-video/CURRENT.md) · [English](../blob/master/docs/ai-short-video/CURRENT.en.md)
-- [最新正式版本候选 · v2026.12.14](../blob/master/docs/ai-short-video/v2026.12.14/CHANGELOG.md) · [English](../blob/master/docs/ai-short-video/v2026.12.14/CHANGELOG.en.md)
+- [最新正式版本候选 · v2026.12.17](../blob/master/docs/ai-short-video/v2026.12.17/CHANGELOG.md) · [English](../blob/master/docs/ai-short-video/v2026.12.17/CHANGELOG.en.md)
 - [最近已发布正式版（稳定快照）· v2026.11.20](../blob/master/docs/ai-short-video/v2026.11.20/CHANGELOG.md)
 - [上一正式版 · v2026.11.14](../blob/master/docs/ai-short-video/v2026.11.14/CHANGELOG.md)
 - [基线大版摘要 · v2026.09.13](../blob/master/docs/ai-short-video/v2026.09.13/CHANGELOG.md)

@@ -4,12 +4,14 @@
 
 > **Best for**: Beginners launching faceless trivia, science, or finance channels on YouTube Shorts, TikTok, or Reels without worrying about character face-locking.
 > - **Battle Card**: [PLAYBOOK.en.md · Card D](../../PLAYBOOK.en.md#card-d-faceless-channels--audio-first-to-shorts)
-> - **Status**: `[Scaffold · Untested]` · **Synced-With**: 2026-12-14
+> - **Status**: `[Scaffold · Untested]` · **Synced-With**: 2026-12-17
 > - **Est. Time**: 15 min · **Output**: One `9:16` vertical, 15-second high-retention explainer clip (9–15s completion sweet spot)
 
 ---
 
 ## 1. Workflow at a Glance
+
+For IMS extraction from captioned footage, test the subtitle region first. Correct roi before retrying an empty result; executed extraction still costs money. Three separate short IMS edits each incur a one-minute minimum.
 
 ```mermaid
 flowchart LR
@@ -109,6 +111,8 @@ Vertical 9:16 clean minimal 3D industrial design animation on a deep navy backgr
 - When localizing an existing cut, approve translated audio first, then sync visible speakers only. Preserve reaction and narration-only shots, check the mix, and estimate dubbing and lip-sync charges separately. [types](../../v2026.12.14/dimensions/types/highlights.md)
 
 ## 6. Change Log (Latest 3 Entries)
+
+- `2026-12-17` | [Caption and output costs](../../v2026.12.17/dimensions/pipeline/highlights.md)
 
 - `2026-12-14` | Aligned routing and preflight with the release evidence. [Release review](../../v2026.12.14/README.md)
 - `2026-12-10` | Initialized bilingual EN 15s / 3-shot faceless Shorts demo synced with `v2026.12.08`.

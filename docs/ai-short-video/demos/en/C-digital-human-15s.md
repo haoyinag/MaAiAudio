@@ -4,12 +4,14 @@
 
 > **Best for**: Beginners making product explainers, TikTok Shop clips, or talking-head videos without filming on camera every time—while staying 100% compliant on likeness and real product proof.
 > - **Battle Card**: [PLAYBOOK.en.md · Card C](../../PLAYBOOK.en.md#card-c-digital-human-talking-heads--e-commerce-video--live)
-> - **Status**: `[Scaffold · Untested]` · **Synced-With**: 2026-12-16
+> - **Status**: `[Scaffold · Untested]` · **Synced-With**: 2026-12-17
 > - **Est. Time**: 15–20 min · **Output**: One `9:16` vertical, 15-second talking-head + real product B-roll clip
 
 ---
 
 ## 1. Workflow at a Glance
+
+If using Act-Two, pair a character image with Gestures and start with both hands visible. Choose character video for existing camera motion, not gesture transfer. Check the Douyin mini-app destination against the anchor; posting does not replace ad disclosure.
 
 ```mermaid
 flowchart LR
@@ -112,9 +114,10 @@ Vertical 9:16 medium close-up, locked camera in a bright natural-light home stud
 
 ## 6. Change Log (Latest 3 Entries)
 
+- `2026-12-17` | [Gestures and anchor checks](../../v2026.12.17/dimensions/types/highlights.md)
+
 - `2026-12-16` | Added the mainland China ad-label check for commissioned reviews with a purchase link. [Hebi enforcement case](../../inbox/2026-12-16/compliance-douyin-commissioned-review.md)
 - `2026-12-15` | Added spoken and visible brand-relationship disclosures for U.S. endorsements, from script to export. [FTC evidence](../../inbox/2026-12-15/compliance-ftc-endorsement-disclosure.md)
-- `2026-12-14` | Aligned routing and preflight with the release evidence. [Release review](../../v2026.12.14/README.md)
 
 ---
 
